@@ -391,22 +391,25 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
   <section class="screen play-screen" id="panel-play" role="tabpanel" aria-labelledby="tab-play">
     <div class="play-layout">
       <div class="play-copy">
-        <div class="eyebrow">Игровая модель · браузер</div>
-        <div class="object-number">Экспериментальная реконструкция</div>
-        <h1>Играть</h1>
-        <p>Начните партию или откройте учебный сценарий захвата. Поле, расстановка, дальность хода и условие окончания выбраны для этой модели; источники не дают полной инструкции.</p>
+        <div class="eyebrow">Модель 01 · экспериментальная реконструкция</div>
+        <h1>Игра на сетке</h1>
+        <p>Модель по неполным свидетельствам. Поле и условия партии заданы экспериментально.</p>
         <div class="play-start game-start-actions">
           <button class="jump" type="button" data-start-game="standard">Начать партию</button>
-          <button class="jump alt" type="button" data-start-game="tutorial">Учебный сценарий захвата</button>
-          <button class="jump alt" type="button" data-tab-target="rules">К правилам</button>
+          <button class="jump alt" type="button" data-tab-target="history">История свидетельств</button>
         </div>
-        <div class="play-caption">Белые ходят первыми · условия окончания выбраны для игровой версии.</div>
       </div>
       <div class="game-window" id="gameboard">
-        <div class="game-preview" role="img" aria-label="Схема учебного захвата на поле восемь на восемь: белые двигаются на одну клетку и зажимают чёрную фишку">
+        <div class="game-preview" role="img" aria-label="Авторская схема экспериментальной реконструкции: поле 8 на 8, белые ходят с C4 на D4, чёрная E4 снимается, потому что за ней стоит белая F4. Это не археологическая находка.">
           <img src="assets/capture-position.svg" alt="" aria-hidden="true">
         </div>
-        <div class="preview-label">Учебная позиция · C4→D4, фишка E4 снимается</div>
+        <div class="preview-label">
+          <p><strong>Ход модели:</strong> белые C4→D4; чёрная E4 снимается при белой F4.</p>
+          <div class="preview-source">
+            <span>Pollux: описание Polis; перенос захвата в модель — интерпретация.</span>
+            <button class="preview-source-link" type="button" data-source-id="P1">Pollux, Onomasticon IX.97–99 · P1 ↗</button>
+          </div>
+        </div>
         <div class="game-bar"><span>Партия · экспериментальные условия</span><button class="game-exit" id="exit-game" type="button">Выйти из партии</button></div>
         <iframe src="digital_lab.html?game=1&amp;embed=1" title="Игровая доска с управлением и счётом" loading="eager" hidden></iframe>
         <div class="game-foot">Условия победы и ничьей выбраны для этой версии; источники их не подтверждают.</div>
@@ -491,7 +494,7 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
         </div></li>
         <li class="guide-step"><span class="guide-number">06</span><h3>Как выиграть</h3><div><span class="status experimental">experimental <small>условие экспоната</small></span><p>По правилам этой игровой версии сторона выигрывает, если у соперника не осталось фишек или легальных ходов. Это современная конвенция сайта; историческое условие победы неизвестно.</p></div></li>
         <li class="guide-step"><span class="guide-number">07</span><h3>Блокировка и ничья</h3><div><span class="status experimental">experimental <small>условие экспоната</small></span><p>Если текущая сторона не может ходить, а у другой ходы есть, выигрывает другая сторона. Если обе заблокированы — ничья. Лимит партии — 200 ходов; если он достигнут без более раннего результата, это ничья. Уже наступившее устранение или блокировка проверяются раньше лимита.</p></div></li>
-        <li class="guide-step"><span class="guide-number">08</span><h3>Новая партия и выход</h3><div><span class="status experimental">experimental <small>инструменты экспоната</small></span><p>«Новая партия» создаёт новую браузерную позицию по seed; «Учебный сценарий» запускает отдельную позицию для показа захвата. «Сбросить партию» возвращает текущую позицию к её началу. Кнопка «Выйти из партии» возвращает к вводному экрану экспоната.</p><p>Seed работает только в браузерной модели и не воспроизводит строки Python CSV. Случайный агент, если выбран, делает случайный легальный ход и не моделирует человеческую или древнюю стратегию.</p></div></li>
+        <li class="guide-step"><span class="guide-number">08</span><h3>Новая партия и выход</h3><div><span class="status experimental">experimental <small>инструменты экспоната</small></span><p>«Новая партия» создаёт новую браузерную позицию по seed; кнопка «Учебный сценарий захвата» в игровых настройках запускает отдельную позицию. «Сбросить партию» возвращает текущую позицию к её началу. Кнопка «Выйти из партии» возвращает к вводному экрану экспоната.</p><p>Seed работает только в браузерной модели и не воспроизводит строки Python CSV. Случайный агент, если выбран, делает случайный легальный ход и не моделирует человеческую или древнюю стратегию.</p></div></li>
       </ol>
       <p class="guide-tail">Все современные условия отмечены как experimental. Сохранённая Python v2-модель использует другую задачу: фиксирует терминальные причины и цензурирование, но не назначает победителя.</p>
     </div>

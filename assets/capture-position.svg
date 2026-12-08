@@ -1,29 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
-  <title id="title">Схема учебного захвата на сеточном поле</title>
-  <desc id="desc">Белая фишка перемещается на соседнюю клетку; чёрная фишка оказывается между ней и второй белой фишкой. Это схема модели, не древняя позиция.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Экспериментальная схема хода и захвата на поле 8×8</title>
+  <desc id="desc">Точная ортогональная схема модели. Белая фишка с C4 перемещается на свободную D4; чёрная E4 снимается, потому что за ней стоит белая F4. Нижняя последовательность показывает позицию до и после. Это визуализация экспериментальной реконструкции, не древний предмет.</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-      <path d="M0 0 8 4 0 8" fill="none" stroke="#98664d" stroke-width="1.5"/>
+    <pattern id="board-grain" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="3" r=".65" fill="#655f53" opacity=".16"/>
+      <circle cx="9" cy="8" r=".45" fill="#655f53" opacity=".12"/>
+    </pattern>
+    <marker id="move-arrow" markerWidth="11" markerHeight="11" refX="8" refY="5.5" orient="auto">
+      <path d="M1 1 9 5.5 1 10" fill="none" stroke="#bd8c55" stroke-width="1.7"/>
     </marker>
+    <g id="white-token">
+      <circle r="27" fill="#f3efe4" stroke="#282925" stroke-width="2.5"/>
+      <circle r="19" fill="none" stroke="#aaa394" stroke-width="1.4"/>
+      <circle r="4" fill="#aaa394"/>
+      <path d="M-12-16a20 20 0 0 1 18-3" fill="none" stroke="#fffdf7" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="black-token">
+      <circle r="27" fill="#252723" stroke="#171815" stroke-width="2.5"/>
+      <circle r="19" fill="none" stroke="#bd8c55" stroke-width="1.4"/>
+      <circle r="4" fill="#bd8c55"/>
+      <path d="M-11-15a20 20 0 0 1 16-4" fill="none" stroke="#66675e" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <style>
+      .plate-label{fill:#ddd8cc;font:600 16px Arial,sans-serif;letter-spacing:1.4px}
+      .small-label{fill:#a9a69c;font:12px Arial,sans-serif;letter-spacing:1px}
+      .axis{fill:#c4c0b5;font:600 14px Menlo,Consolas,monospace;text-anchor:middle}
+      .row-axis{fill:#c4c0b5;font:600 14px Menlo,Consolas,monospace;text-anchor:middle}
+      .grid{fill:none;stroke:#9c978a;stroke-width:1}
+      .grid-major{fill:none;stroke:#767164;stroke-width:1.5}
+      .move-path{fill:none;stroke:#bd8c55;stroke-width:3;stroke-linecap:round;stroke-dasharray:7 8;marker-end:url(#move-arrow)}
+      .token-outline{fill:none;stroke:#bd8c55;stroke-width:2;stroke-dasharray:3 5}
+      .state-title{fill:#f1ede2;font:600 13px Arial,sans-serif;letter-spacing:1px}
+      .sequence-label{fill:#d0cbbf;font:12px Menlo,Consolas,monospace;text-anchor:middle}
+      .sequence-cell{fill:#e9e4d8;stroke:#777468;stroke-width:1}
+      .removed-mark{transform-box:fill-box;transform-origin:center;animation:mark-in 300ms ease-out 500ms both}
+      .route{stroke-dashoffset:56;animation:draw-route 900ms cubic-bezier(.2,.7,.25,1) 120ms forwards}
+      .target-outline{transform-box:fill-box;transform-origin:center;animation:mark-in 350ms ease-out 450ms both}
+      @keyframes draw-route{to{stroke-dashoffset:0}}
+      @keyframes mark-in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+      @media(prefers-reduced-motion:reduce){.route,.target-outline,.removed-mark{animation:none;stroke-dashoffset:0}}
+    </style>
   </defs>
-  <rect x="0" y="0" width="800" height="800" fill="#20211e"/>
-  <text x="96" y="35" fill="#c6c1b6" font-family="'Avenir Next', Avenir, 'Segoe UI', sans-serif" font-size="15">Учебная позиция · поле 8×8</text>
-  <rect x="96" y="60" width="608" height="608" fill="#eeece5" stroke="#c6c1b6" stroke-width="1.5"/>
-  <g stroke="#aaa69c" stroke-width="1">
-    <path d="M172 60v608M248 60v608M324 60v608M400 60v608M476 60v608M552 60v608M628 60v608"/>
-    <path d="M96 136h608M96 212h608M96 288h608M96 364h608M96 440h608M96 516h608M96 592h608"/>
+  <rect width="1000" height="1120" fill="#191a18"/>
+  <path d="M42 37h916v1046H42z" fill="#20211e" stroke="#45463e"/>
+  <path d="M57 53h886v1014H57z" fill="none" stroke="#30312b"/>
+  <path d="M66 74h24m-12-12v24M910 74h24m-12-12v24M66 1045h24m-12-12v24M910 1045h24m-12-12v24" fill="none" stroke="#817d71" stroke-width="1"/>
+  <text x="78" y="101" class="plate-label">01 / СХЕМА ХОДА</text>
+  <text x="922" y="101" class="small-label" text-anchor="end">ЭКСПЕРИМЕНТАЛЬНАЯ МОДЕЛЬ · 8×8</text>
+
+  <rect x="105" y="145" width="790" height="790" fill="#e9e4d8" stroke="#f1ede2" stroke-width="2"/>
+  <rect x="105" y="145" width="790" height="790" fill="url(#board-grain)"/>
+  <rect x="105" y="441.25" width="790" height="98.75" fill="#bd8c55" opacity=".11"/>
+  <g class="grid">
+    <path d="M203.75 145v790M302.5 145v790M401.25 145v790M500 145v790M598.75 145v790M697.5 145v790M796.25 145v790"/>
+    <path d="M105 243.75h790M105 342.5h790M105 441.25h790M105 540h790M105 638.75h790M105 737.5h790M105 836.25h790"/>
   </g>
-  <g fill="#c6c1b6" font-family="'Avenir Next', Avenir, 'Segoe UI', sans-serif" font-size="14" text-anchor="middle">
-    <text x="134" y="52">A</text><text x="210" y="52">B</text><text x="286" y="52">C</text><text x="362" y="52">D</text>
-    <text x="438" y="52">E</text><text x="514" y="52">F</text><text x="590" y="52">G</text><text x="666" y="52">H</text>
+  <g class="grid-major">
+    <path d="M302.5 145v790M500 145v790M697.5 145v790"/>
+    <path d="M105 342.5h790M105 540h790M105 737.5h790"/>
   </g>
-  <g fill="#c6c1b6" font-family="'Avenir Next', Avenir, 'Segoe UI', sans-serif" font-size="14" text-anchor="middle">
-    <text x="78" y="104">1</text><text x="78" y="180">2</text><text x="78" y="256">3</text><text x="78" y="332">4</text>
-    <text x="78" y="408">5</text><text x="78" y="484">6</text><text x="78" y="560">7</text><text x="78" y="636">8</text>
+  <g class="axis">
+    <text x="154.375" y="132">A</text><text x="253.125" y="132">B</text>
+    <text x="351.875" y="132">C</text><text x="450.625" y="132">D</text>
+    <text x="549.375" y="132">E</text><text x="648.125" y="132">F</text>
+    <text x="746.875" y="132">G</text><text x="845.625" y="132">H</text>
   </g>
-  <path d="M286 326h65" fill="none" stroke="#98664d" stroke-width="3" marker-end="url(#arrow)"/>
-  <circle cx="286" cy="326" r="23" fill="#faf9f5" stroke="#292a27" stroke-width="2"/>
-  <circle cx="438" cy="326" r="23" fill="#292a27" stroke="#171815" stroke-width="2"/>
-  <circle cx="514" cy="326" r="23" fill="#faf9f5" stroke="#292a27" stroke-width="2"/>
-  <text x="96" y="720" fill="#c6c1b6" font-family="'Avenir Next', Avenir, 'Segoe UI', sans-serif" font-size="15">C4→D4 · чёрная фишка на E4 снимается</text>
+  <g class="row-axis">
+    <text x="83" y="199">1</text><text x="83" y="297.75">2</text>
+    <text x="83" y="396.5">3</text><text x="83" y="495.25">4</text>
+    <text x="83" y="594">5</text><text x="83" y="692.75">6</text>
+    <text x="83" y="791.5">7</text><text x="83" y="890.25">8</text>
+  </g>
+  <path d="M105 145h790v790H105z" fill="none" stroke="#6c685d" stroke-width="1"/>
+  <path class="move-path route" d="M373 490.625h48"/>
+  <circle class="token-outline target-outline" cx="450.625" cy="490.625" r="37"/>
+  <circle class="token-outline" cx="549.375" cy="490.625" r="37"/>
+  <use href="#white-token" x="351.875" y="490.625"/>
+  <use href="#black-token" x="549.375" y="490.625"/>
+  <use href="#white-token" x="648.125" y="490.625"/>
+  <path d="M510 450v-11h79v11M510 531v11h79v-11" fill="none" stroke="#bd8c55" stroke-width="1.5"/>
+
+  <path d="M78 964h844" fill="none" stroke="#656257" stroke-width="1"/>
+  <text x="98" y="1000" class="state-title">ДО ХОДА</text>
+  <text x="635" y="1000" class="state-title">ПОСЛЕ ЗАХВАТА</text>
+  <g>
+    <rect class="sequence-cell" x="98" y="1014" width="48" height="48"/>
+    <rect class="sequence-cell" x="151" y="1014" width="48" height="48"/>
+    <rect class="sequence-cell" x="204" y="1014" width="48" height="48"/>
+    <rect class="sequence-cell" x="257" y="1014" width="48" height="48"/>
+    <g transform="translate(122 1038) scale(.52)"><use href="#white-token"/></g>
+    <g transform="translate(228 1038) scale(.52)"><use href="#black-token"/></g>
+    <g transform="translate(281 1038) scale(.52)"><use href="#white-token"/></g>
+    <circle cx="175" cy="1038" r="9" fill="none" stroke="#bd8c55" stroke-width="1.5" stroke-dasharray="2 3"/>
+  </g>
+  <text x="122" y="1082" class="sequence-label">C4</text><text x="175" y="1082" class="sequence-label">D4</text>
+  <text x="228" y="1082" class="sequence-label">E4</text><text x="281" y="1082" class="sequence-label">F4</text>
+  <text x="488" y="1048" fill="#bd8c55" font-family="Menlo,Consolas,monospace" font-size="29" text-anchor="middle">→</text>
+  <text x="488" y="1073" class="small-label" text-anchor="middle">ОДИН ХОД</text>
+  <g>
+    <rect class="sequence-cell" x="635" y="1014" width="48" height="48"/>
+    <rect class="sequence-cell" x="688" y="1014" width="48" height="48"/>
+    <rect class="sequence-cell" x="741" y="1014" width="48" height="48"/>
+    <rect class="sequence-cell" x="794" y="1014" width="48" height="48"/>
+    <g transform="translate(712 1038) scale(.52)"><use href="#white-token"/></g>
+    <g transform="translate(818 1038) scale(.52)"><use href="#white-token"/></g>
+    <path class="removed-mark" d="m753 1029 24 18m0-18-24 18" fill="none" stroke="#bd8c55" stroke-width="2"/>
+  </g>
+  <text x="659" y="1082" class="sequence-label">C4</text><text x="712" y="1082" class="sequence-label">D4</text>
+  <text x="765" y="1082" class="sequence-label">E4</text><text x="818" y="1082" class="sequence-label">F4</text>
 </svg>

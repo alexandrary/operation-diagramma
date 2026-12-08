@@ -80,7 +80,7 @@ class SiteStructureTests(unittest.TestCase):
         self.assertIn('title="Игровая доска с управлением и счётом"', self.html)
         self.assertIn("Начать партию", self.html)
         self.assertIn('data-start-game="standard"', self.html)
-        self.assertIn('data-start-game="tutorial"', self.html)
+        self.assertIn('id="captureSetup"', self.lab)
         self.assertIn('id="exit-game"', self.html)
         self.assertIn("diagramma-exhibit-ready", self.html)
         self.assertIn('hidden></iframe>', self.html)
