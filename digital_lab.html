@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIAGRAMMA — игровая версия экспоната</title>
+<style>
+:root{--navy:#142d3b;--ink:#193240;--teal:#256f79;--teal-light:#dceeeB;--coral:#c7694a;--gold:#e1b868;--cream:#f6f3eb;--paper:#fff;--muted:#637982;--line:#dbe0de}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:28px clamp(18px,4vw,56px) 25px;border-bottom:5px solid var(--coral)}header .kicker{color:#dceeeB;font-weight:700;font-size:12px;letter-spacing:.13em}h1{font-size:clamp(27px,4vw,42px);line-height:1.04;margin:14px 0 8px}header p{max-width:780px;color:#dceeeB;margin:0}
+main{max-width:1280px;margin:auto;padding:24px clamp(14px,3vw,34px) 48px}.notice{background:#f8e7dc;color:#78402e;border-left:5px solid var(--coral);padding:13px 16px;border-radius:4px;margin-bottom:20px;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(320px,1.05fr) minmax(330px,.95fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 6px 20px #142d3b0d}.panel h2{margin:0 0 14px;font-size:20px}.panel h3{margin:24px 0 8px;font-size:15px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.field{display:grid;gap:4px;font-size:13px;color:var(--muted)}select,input{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:white}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--navy);color:white;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(1.13)}.btn.secondary{background:var(--teal)}.btn.light{background:#e8efed;color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+#board{width:min(100%,520px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:2px solid var(--navy);margin:14px auto 8px;touch-action:manipulation}.cell{border:1px solid #b9c9c7;background:#f4f0e5;display:grid;place-items:center;cursor:pointer;position:relative;padding:0}.cell:nth-child(16n+1),.cell:nth-child(16n+3),.cell:nth-child(16n+5),.cell:nth-child(16n+7),.cell:nth-child(16n+10),.cell:nth-child(16n+12),.cell:nth-child(16n+14),.cell:nth-child(16n+16){background:#e5ebe7}.cell.selected{outline:3px solid var(--coral);outline-offset:-3px;z-index:1}.cell.legal:after{content:"";width:24%;height:24%;border-radius:50%;background:#256f7960}.piece{width:64%;height:64%;border-radius:50%;box-shadow:inset 0 -3px 4px #0003,0 1px 3px #0003}.piece.white{background:#faf8f1;border:2px solid #b3b9b6}.piece.black{background:var(--navy);border:2px solid #0e2029}.legend{display:flex;gap:18px;justify-content:center;color:var(--muted);font-size:13px}.legend span{display:flex;gap:7px;align-items:center}.dot{width:13px;height:13px;border-radius:50%;display:inline-block}.dot.w{background:#faf8f1;border:1px solid #9fa9a7}.dot.b{background:var(--navy)}.status{background:#e8efed;padding:12px 14px;border-radius:9px;font-weight:650;margin-top:12px;min-height:48px}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.pill{border-radius:999px;background:#f1f3f1;color:var(--muted);font-size:12px;padding:5px 9px}.evidence{display:grid;grid-template-columns:1fr 1fr;gap:10px}.evidence article{background:#f6f7f5;border-radius:9px;padding:12px;font-size:13px}.evidence b{display:block;color:var(--teal);margin-bottom:3px}.chartrow{display:grid;grid-template-columns:90px 1fr 60px;align-items:center;gap:8px;margin:10px 0;font-size:13px}.bar{height:20px;background:#c7694a;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}.small{font-size:12px;color:var(--muted)}.tag{display:inline-block;border-radius:999px;padding:2px 7px;font:700 10px/1.5 system-ui,sans-serif;letter-spacing:.03em;vertical-align:1px}.tag.attested{background:#dceeeB;color:#185560}.tag.inferred{background:#e8e4f2;color:#524277}.tag.hypothesis{background:#fff0d2;color:#765316}.tag.experimental{background:#f8e7dc;color:#78402e}footer{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,34px) 34px;color:var(--muted);font-size:12px}a{color:var(--teal)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.panel{padding:16px}.controls{align-items:stretch}.field{flex:1;min-width:145px}}
+.embed header,.embed .notice,.embed aside,.embed footer{display:none}.embed main{max-width:820px;padding:8px 12px 18px}.embed .layout{display:block}.embed .panel{max-width:740px;margin:0 auto;padding:16px}.embed #board{max-width:560px}.embed #lab{display:flex;flex-direction:column}.embed #lab h2{order:1}.embed .game-label{order:2}.embed #board{order:3}.embed .legend{order:4}.embed .status{order:5}.embed .meta{order:6}.embed .controls{order:7}.embed .buttons{order:8}.embed .game-rules{order:9}.embed #lab>p.small{order:10}
+.game-label{display:inline-flex;align-items:center;margin:-4px 0 12px;padding:4px 8px;background:#f8e7dc;color:#78402e;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.game-rules{margin:12px 0;padding:11px 13px;border-left:3px solid var(--coral);background:#f4eee3;color:#4e6267;font-size:12px}.game-rules p{margin:3px 0}.side-to-move{font-weight:800;color:var(--navy)}.field select,.field input{width:100%;min-width:0}
+.embed main{padding:4px 8px 8px}.embed .panel{padding:8px 10px;border:0;border-radius:0;box-shadow:none}.embed #lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(180px,.85fr);grid-template-areas:"board controls" "board actions" "legend status" "meta meta";gap:7px;align-items:center}.embed #lab h2,.embed .game-label{display:none}.embed .controls{grid-area:controls;display:grid;grid-template-columns:1fr;gap:5px;align-self:end}.embed .field{min-width:0;font-size:10px}.embed .field select,.embed .field input{min-width:0;width:100%;padding:5px 6px;font-size:11px}.embed .buttons{grid-area:actions;display:grid;grid-template-columns:1fr;gap:4px;margin:0;align-self:start}.embed .btn{padding:6px 8px;font-size:10px}.embed #board{grid-area:board;max-width:360px;width:100%;margin:4px auto}.embed .legend{grid-area:legend;gap:8px;font-size:10px}.embed .status{grid-area:status;min-height:0;margin:6px 0;padding:7px 9px;font-size:12px}.embed .meta{grid-area:meta;gap:4px;margin-top:3px}.embed .pill{padding:3px 6px;font-size:9px}.embed .game-rules,.embed #lab>p.small{display:none}
+@media(max-width:440px){.embed #lab{grid-template-columns:1fr;grid-template-areas:"controls" "actions" "board" "legend" "status" "meta"}.embed .controls{grid-template-columns:1fr}.embed .buttons{grid-template-columns:1fr 1fr}.embed #board{max-width:min(340px,100%)}}
+
+:root{
+ --navy:#242320;--ink:#252421;--teal:#5c5953;--teal-light:#e4e1d8;--coral:#8a6254;
+ --gold:#777168;--cream:#eceae2;--paper:#f7f5ef;--muted:#77736d;--line:#c5c1b8
+}
+body{background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--navy);border-bottom:1px solid #5b5750}
+.layout{gap:26px}
+.panel{border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;background:transparent;box-shadow:none}
+.panel h2{font:400 24px/1.15 Georgia,"Times New Roman",serif}
+.panel h3{font:600 13px/1.2 Arial,Helvetica,sans-serif}
+.controls{gap:10px 14px}
+.field{color:#69665f;font-size:11px}
+select,input{
+ border:0;border-bottom:1px solid #a9a59b;border-radius:0;
+ color:var(--ink);background:var(--paper);font-size:12px
+}
+select:focus,input:focus{outline:2px solid var(--coral);outline-offset:1px}
+.buttons{gap:7px 12px;margin:12px 0}
+.btn{
+ padding:6px 0;border:0;border-bottom:1px solid #aaa69d;border-radius:0;
+ background:transparent;color:var(--ink);font-size:11px;text-align:left
+}
+.btn:hover{filter:none;color:var(--coral)}
+.btn.secondary,.btn.light{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.5}
+#board{border:1px solid #393834}
+.cell{border:1px solid #d0cdc4;background:#f6f4ed}
+.cell:nth-child(16n+1),.cell:nth-child(16n+3),.cell:nth-child(16n+5),.cell:nth-child(16n+7),.cell:nth-child(16n+10),.cell:nth-child(16n+12),.cell:nth-child(16n+14),.cell:nth-child(16n+16){background:#e8e5dc}
+.cell.selected{outline:2px solid var(--coral);outline-offset:-2px}
+.cell.legal:after{background:#8a625470}
+.piece{box-shadow:none}
+.piece.white{background:#faf9f4;border:1px solid #8e8a82}
+.piece.black{background:#242320;border:1px solid #242320}
+.legend{color:#65615b;font-size:11px}
+.dot.w{background:#faf9f4;border-color:#8e8a82}
+.dot.b{background:#242320}
+.status{
+ padding:8px 0;border-top:1px solid var(--line);border-radius:0;
+ background:transparent;font-size:12px;font-weight:600
+}
+.meta{gap:5px 12px;margin-top:8px}
+.pill{padding:0;border-radius:0;background:transparent;color:#706c65;font-size:10px}
+.evidence{gap:0}
+.evidence article{padding:10px 0;border-top:1px solid var(--line);border-radius:0;background:transparent;font-size:11px}
+.evidence b{color:#55524d}
+.tag{
+ padding:0;border-radius:0;background:transparent!important;color:var(--coral)!important;
+ font-size:9px
+}
+.game-label{padding:0;background:transparent;color:var(--coral)}
+.game-rules{padding:10px 0;border-left:1px solid var(--coral);border-radius:0;background:transparent;color:#595650}
+.bar{border-radius:0;background:#d3d0c8}
+.bar i{background:#33322f}
+.tag.attested,.tag.inferred,.tag.hypothesis,.tag.experimental{background:transparent;color:var(--coral)}
+footer{color:#77736d}
+.embed main{padding:4px 8px 8px}
+.embed .panel{border:0;border-radius:0;background:transparent;box-shadow:none}
+.embed #lab{
+ grid-template-columns:minmax(0,1.35fr) minmax(210px,.65fr);
+ grid-template-areas:"board controls" "board actions" "legend status" "meta meta";
+ gap:8px 20px
+}
+.embed #board{max-width:500px;margin:4px auto}
+.embed .controls{gap:8px}
+.embed .field{font-size:10px}
+.embed .field select,.embed .field input{padding:5px 2px;background:transparent;font-size:11px}
+.embed .buttons{gap:3px 8px}
+.embed .btn{padding:5px 0;font-size:10px}
+.embed .status{margin:4px 0;padding:7px 0;font-size:11px}
+.embed .pill{font-size:9px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.panel{padding:14px 0}}
+.turn-state{color:var(--coral);font-weight:750}
+.embed .turn-state{color:var(--coral);font-weight:750}
+.idle-prompt{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;margin:14px 0;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.idle-prompt p{margin:0;color:#5f5c56;font-size:12px}
+.idle-prompt .btn{white-space:nowrap}
+body:not(.started) #lab>.controls,
+body:not(.started) #lab>.buttons,
+body:not(.started) #lab>#board,
+body:not(.started) #lab>.legend,
+body:not(.started) #lab>#status,
+body:not(.started) #lab>.meta,
+body:not(.started) #lab>.game-rules,
+body:not(.started) #lab>p.small{display:none}
+body.started #idlePrompt{display:none}
+.embed #idlePrompt{display:none}
+.embed:not(.started) #lab>h2,
+.embed:not(.started) #lab>.game-label{display:none}
+@media(max-width:440px){
+ .idle-prompt{grid-template-columns:1fr 1fr}
+ .idle-prompt p{grid-column:1/-1}
+ .embed #lab{grid-template-columns:1fr;grid-template-areas:"board" "controls" "actions" "legend" "status" "meta";gap:7px}
+ .embed #board{max-width:min(340px,100%)}
+ .embed .controls{grid-template-columns:1fr}
+ .embed .buttons{grid-template-columns:1fr 1fr}
+ .embed .btn{font-size:10px}
+ .embed .legend{justify-content:flex-start}
+ .embed .status{margin:2px 0}
+}
+@media(min-width:441px) and (max-width:1000px){
+ .embed #board{max-width:370px}
+ .embed .status{padding:4px 0;font-size:10px}
+}
+</style>
+</head>
+<body>
+<header><div class="kicker">OPERATION DIAGRAMMA · GAME EXHIBIT</div><h1>Сыграй в реконструкцию.<br>Потом посмотри, что в ней действительно древнее.</h1><p>Игровая версия экспоната на основе Polis-like модели. Это законченная современная партия с явными экспериментальными правилами — не древняя инструкция.</p></header>
+<main>
+<div class="notice"><b>Игровая версия экспоната · experimental.</b> Поле 8×8, расстановка, первый ход, дальность, условие победы и предел в 200 ходов выбраны для playable-партии. Seed браузера воспроизводит только эту браузерную позицию; он не совпадает с Python seed-for-seed и не связан с сохранённым CSV.</div>
+<div class="layout">
+<section class="panel" id="lab"><h2>Игровой полигон</h2>
+<span class="game-label">Экспериментальная реконструкция · 8×8</span>
+<div class="idle-prompt" id="idlePrompt">
+<p>Партия ещё не началась. Выберите игровой режим или откройте учебный пример захвата.</p>
+<button class="btn" id="idleStart" type="button">Начать партию</button>
+<button class="btn secondary" id="idleTutorial" type="button">Учебный сценарий</button>
+</div>
+<div class="controls">
+<label class="field">Правило движения <select id="mode"><option value="adjacent">Adjacent — на соседнюю клетку</option><option value="rook">Rook — по прямой на свободную клетку</option></select></label>
+<label class="field">Играем <select id="opponentMode"><option value="local">Вдвоём на одном устройстве</option><option value="random">Против случайного агента (чёрные)</option></select></label>
+<label class="field">Seed браузерной расстановки <input id="seed" type="number" value="17" min="0" max="999999"></label>
+</div>
+<div class="buttons"><button class="btn" id="randomSetup">Новая партия · 30 + 30</button><button class="btn secondary" id="captureSetup">Учебный сценарий захвата</button><button class="btn light" id="reset">Сбросить партию</button><button class="btn light" id="randomMove">Случайный легальный ход</button></div>
+<div id="board" role="grid" aria-label="Игровое поле 8 на 8"></div>
+<div class="legend"><span><i class="dot w"></i>Белые</span><span><i class="dot b"></i>Чёрные</span><span>Ходят по очереди · первыми белые</span></div>
+<div id="status" class="status" aria-live="polite">Загрузка модели…</div>
+<div class="meta"><span class="pill turn-state" id="turnMeta">Ход: 0</span><span class="pill" id="countMeta">Фишки: 0 / 0</span><span class="pill" id="captureMeta">Взятий: 0 / 0</span><span class="pill" id="modelMeta">Модельный режим: adjacent</span></div>
+<div class="game-rules"><p><b>Цель игровой партии:</b> убрать все фишки соперника или лишить его легальных ходов. Если оба игрока заблокированы — ничья; если за 200 ходов нет результата — ничья по лимиту.</p><p><b>Все эти условия — игровые соглашения экспоната, не античные правила.</b></p></div>
+<p class="small">Управление: выберите фишку активной стороны, затем подсвеченную клетку. Стрелки перемещают фокус по доске, Enter/Space выбирают клетку. В режиме агента чёрные делают случайный легальный ход; это не модель человеческой стратегии.</p>
+</section>
+<aside>
+<section class="panel"><h2>Как читать партию</h2><div class="evidence">
+<article><b><span class="tag attested">attested</span> Поддержано о Polis</b>Сетчатая доска и захват фишки окружением засвидетельствованы для Polis. Перенос правила на Cross-Lines остаётся интерпретацией.</article>
+<article><b><span class="tag inferred">inferred</span> Число сторон</b>Свидетельство сообщает 60 фишек двух цветов; 30 на сторону — расчётное предположение.</article>
+<article><b><span class="tag experimental">experimental</span> Результат партии</b>Уничтожение, блокировка, ничья при взаимной блокировке и лимит 200 ходов — конвенции этой игровой версии.</article>
+<article><b><span class="tag experimental">experimental</span> Seed</b>Старт воспроизводится в браузере, но не тем же генератором, что Python. Игровая партия не является строкой CSV.</article>
+</div>
+<h3>Открой после игры</h3><p class="small">Ни игровая победа, ни поражение не говорят, что именно так играли в древности. Исследовательский расчёт Python v2 отдельно показывает терминальные состояния и цензурирование, но не назначает победителя.</p><a class="data-link" href="index.html#rules">Правила и основания ↗</a>
+</section>
+</aside>
+</div>
+</main>
+<footer>OPERATION DIAGRAMMA · локальная автономная страница · без сетевых библиотек. Для воспроизведения опубликованного CSV используйте `python research/experiment_v2.py`.</footer>
+<script src="research/digital_lab_model.js"></script>
+<script>
+(()=>{
+ const Model=window.DiagrammaModel,params=new URLSearchParams(location.search);
+ const exhibitionGame=params.has('game'),turnLimit=200;
+ let board=Array(64).fill(0),player=1,selected=null,turn=0,caps={1:0,'-1':0};
+ let outcome=null,researchEnd=null,saved=null,scenario='standard',started=false;
+ const $=id=>document.getElementById(id),cells=$('board');
+ if(params.has('embed'))document.body.classList.add('embed');
+ function reportEmbedHeight(){
+  if(params.has('embed'))requestAnimationFrame(()=>{
+   window.parent.postMessage({type:'diagramma-exhibit-height',height:document.body.scrollHeight},'*');
+  });
+ }
+ function mode(){return $('mode').value}
+ function opponentMode(){return $('opponentMode').value}
+ function legal(side=player){return Model.legalMoves(board,side,mode())}
+ function counts(){const count=Model.countPieces(board);return [count.white,count.black]}
+ function sideName(side){return side===1?'Белые':'Чёрные'}
+ function researchReason(){researchEnd=Model.terminalReason(board,player,mode())}
+ function refreshOutcome(){outcome=Model.gameOutcome(board,player,mode(),turn,turnLimit)}
+ function render(){
+  const focusIndex=document.activeElement?.dataset?.cellIndex;
+  cells.replaceChildren();
+  const allowed=selected===null?[]:legal().filter(([from])=>from===selected).map(([,to])=>to);
+  for(let i=0;i<64;i++){
+   const cell=document.createElement('button');
+   cell.className='cell'+(i===selected?' selected':'')+(allowed.includes(i)?' legal':'');
+   cell.dataset.cellIndex=String(i);
+   cell.setAttribute('role','gridcell');
+   cell.setAttribute('aria-label',`${Math.floor(i/8)+1},${i%8+1}${board[i]===1?', белая фишка':board[i]===-1?', чёрная фишка':''}${i===selected?', выбрана':''}${allowed.includes(i)?', легальный ход':''}`);
+   if(board[i]){const piece=document.createElement('i');piece.className='piece '+(board[i]===1?'white':'black');cell.append(piece)}
+   cell.addEventListener('click',()=>clickCell(i));
+   cell.addEventListener('keydown',event=>{
+    const offsets={ArrowUp:-8,ArrowDown:8,ArrowLeft:-1,ArrowRight:1};
+    if(!(event.key in offsets))return;
+    event.preventDefault();
+    const next=i+offsets[event.key];
+    if(next>=0&&next<64&&!(Math.abs(offsets[event.key])===1&&Math.floor(next/8)!==Math.floor(i/8)))cells.children[next].focus();
+   });
+   cells.append(cell);
+  }
+  if(focusIndex!==undefined)cells.children[Number(focusIndex)]?.focus({preventScroll:true});
+  const [white,black]=counts();
+  $('turnMeta').textContent=`Ход ${turn} · ${outcome?'партия завершена':`ходят ${sideName(player)}`}`;
+  $('countMeta').textContent=`Фишки: ${white} / ${black}`;
+  $('captureMeta').textContent=`Взятий: ${caps[1]} / ${caps[-1]}`;
+  $('modelMeta').textContent=`${mode()==='adjacent'?'Adjacent · соседний шаг':'Rook · ход по линии'} · experimental`;
+  $('randomMove').disabled=!!outcome||!!researchEnd||legal().length===0;
+  reportEmbedHeight();
+ }
+ function setStatus(message){$('status').textContent=message;reportEmbedHeight()}
+ function finishMessage(result){
+  if(result.winner===0){
+   const why=result.reason==='both_blocked'
+    ?'Обе стороны заблокированы — ничья по правилам экспоната.'
+    :result.reason==='no_pieces'
+     ?'У обеих сторон не осталось фишек — ничья по правилам экспоната.'
+     :'Достигнут лимит 200 ходов — ничья по правилам экспоната.';
+   return `${why} Это современная игровая конвенция, не засвидетельствованное античное правило.`;
+  }
+  const winner=sideName(result.winner);
+  const why=result.reason==='no_pieces'?'все фишки соперника сняты':'у соперника не осталось легальных ходов';
+  return `${winner} выиграли игровую партию экспоната: ${why}. Условие победы экспериментальное, исторически неизвестно.`;
+ }
+ function beginPosition(position,kind,message){
+  started=true;document.body.classList.add('started');
+  board=position;player=1;turn=0;caps={1:0,'-1':0};selected=null;
+  outcome=null;researchEnd=null;scenario=kind;saved=board.slice();
+  if(exhibitionGame)refreshOutcome();else researchReason();
+  render();setStatus(message);
+ }
+ function setupRandom(){
+  const seed=Number($('seed').value);
+  if(!Number.isSafeInteger(seed)||seed<0||seed>999999){setStatus('Введите целый seed от 0 до 999999; партия не изменена.');return}
+  beginPosition(Model.initialPosition(seed),'standard',
+   `Партия началась. Ход белых. Seed ${seed} задаёт позицию только в браузере; Browser PRNG не совпадает с Python seed-for-seed.`);
+  if(outcome)setStatus(finishMessage(outcome));
+ }
+ function setupCapture(){
+  const position=Array(64).fill(0);position[26]=1;position[28]=-1;position[29]=1;
+  beginPosition(position,'tutorial',
+   'Учебный сценарий начался. Ход белых. Это отдельная позиция, не историческая стартовая расстановка.');
+ }
+ function clickCell(index){
+  if(!started||outcome||researchEnd)return;
+  if(board[index]===player){
+   selected=index;render();
+   setStatus(`Выбрана фишка стороны ${sideName(player)}. Подсвеченные клетки — легальные для режима ${mode()}.`);
+   return;
+  }
+  if(selected!==null&&legal().some(([from,to])=>from===selected&&to===index)){doMove(selected,index);return}
+  const invalid=selected!==null;
+  selected=null;render();
+  setStatus(invalid
+   ?`Недопустимый ход для режима ${mode()}. Выберите подсвеченную клетку или другую свою фишку.`
+   :`Ход стороны ${sideName(player)}. Выберите свою фишку и легальную клетку.`);
+ }
+ function botTurn(){
+  const move=Model.randomLegalMove(board,-1,mode());
+  if(!move){refreshOutcome();render();setStatus(outcome?finishMessage(outcome):'У случайного агента нет легального хода.');return}
+  const captured=Model.applyMove(board,-1,move[0],move[1],mode());
+  caps[-1]+=captured.length;turn+=1;player=1;refreshOutcome();render();
+  setStatus(outcome?finishMessage(outcome):`Случайный агент сделал легальный ход${captured.length?`; снято фишек: ${captured.length}`:''}. Теперь ходят белые.`);
+ }
+ function doMove(from,to){
+  const mover=player,captured=Model.applyMove(board,player,from,to,mode());
+  caps[mover]+=captured.length;turn+=1;player=-player;selected=null;
+  if(exhibitionGame){
+   refreshOutcome();
+   if(outcome){render();setStatus(finishMessage(outcome));return}
+   if(opponentMode()==='random'&&player===-1){botTurn();return}
+  }else researchReason();
+  render();
+  if(researchEnd)setStatus(`Диагностический терминал: ${researchEnd}. Исторический победитель не назначается.`);
+  else setStatus(`${sideName(mover)} сделали ход${captured.length?`; снято фишек: ${captured.length}`:''}. Теперь ходят ${sideName(player)}.`);
+ }
+ $('randomSetup').addEventListener('click',setupRandom);
+ $('captureSetup').addEventListener('click',setupCapture);
+ $('idleStart').addEventListener('click',setupRandom);
+ $('idleTutorial').addEventListener('click',setupCapture);
+ $('reset').addEventListener('click',()=>{
+  if(!saved){setupRandom();return}
+  board=saved.slice();player=1;turn=0;caps={1:0,'-1':0};selected=null;outcome=null;researchEnd=null;
+  if(exhibitionGame)refreshOutcome();else researchReason();
+  render();setStatus(scenario==='tutorial'?'Учебный сценарий сброшен. Это отдельная позиция, не исторический старт.':'Партия сброшена к исходной seed-позиции.');
+ });
+ $('randomMove').addEventListener('click',()=>{
+  const move=Model.randomLegalMove(board,player,mode());
+  if(move)doMove(move[0],move[1]);
+ });
+ $('mode').addEventListener('change',()=>{
+  selected=null;
+  if(exhibitionGame&&!outcome)refreshOutcome();else if(!exhibitionGame)researchReason();
+  render();
+  if(outcome)setStatus(finishMessage(outcome));
+  else setStatus(`Изменена только дальность движения (${mode()}); позиция, игрок, счёт и seed сохранены.`);
+ });
+ $('opponentMode').addEventListener('change',()=>{
+  if(exhibitionGame&&!outcome&&opponentMode()==='random'&&player===-1)botTurn();
+  else setStatus(opponentMode()==='random'?'Чёрные — простой случайный агент, не исторический соперник и не модель человеческой стратегии.':'Локальная партия: оба участника ходят по очереди на одном устройстве.');
+ });
+ $('status').textContent='До начала партии выберите «Начать партию» или учебный сценарий.';
+ window.addEventListener('message',event=>{
+  if(event.source!==window.parent)return;
+  if(event.data?.type==='diagramma-exhibit-measure')reportEmbedHeight();
+  if(event.data?.type==='diagramma-start-game'){
+   if(event.data.scenario==='tutorial')setupCapture();else setupRandom();
+  }
+  if(event.data?.type==='diagramma-exit-game'){
+   started=false;document.body.classList.remove('started');
+   board=Array(64).fill(0);player=1;selected=null;turn=0;caps={1:0,'-1':0};
+   outcome=null;researchEnd=null;saved=null;scenario='standard';
+   render();setStatus('Вы вышли из партии. Игровая позиция очищена; можно начать заново.');
+  }
+ });
+ if(params.has('embed'))window.parent.postMessage({type:'diagramma-exhibit-ready'},'*');
+ setTimeout(reportEmbedHeight,100);
+})();
+</script>
+</body></html>

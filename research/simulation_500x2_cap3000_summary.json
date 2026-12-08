@@ -1,0 +1,32 @@
+{
+  "adjacent": {
+    "n": 500,
+    "termination": {
+      "no_pieces": 327,
+      "no_legal_move": 9,
+      "turn_cap": 164
+    },
+    "turns_median": 2162.0,
+    "captures_mean_total": 50.436,
+    "pieces_remaining_mean_total": 9.564,
+    "first_player_counts": {
+      "white": 237,
+      "black": 263
+    }
+  },
+  "rook": {
+    "n": 500,
+    "termination": {
+      "no_pieces": 413,
+      "no_legal_move": 17,
+      "turn_cap": 70
+    },
+    "turns_median": 1499.5,
+    "captures_mean_total": 50.906,
+    "pieces_remaining_mean_total": 9.094,
+    "first_player_counts": {
+      "white": 237,
+      "black": 263
+    }
+  }
+}

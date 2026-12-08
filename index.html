@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eceae2">
+<meta name="description" content="Микроэкспонат о Polis-like экспериментальной модели и неполных свидетельствах об античных играх.">
+<title>DIAGRAMMA — микроэкспонат</title>
+<style>
+:root{--night:#101b25;--night2:#192a34;--ink:#172a33;--paper:#f0eee6;--white:#faf9f4;--sea:#397b78;--sea-light:#b5d1c7;--copper:#d37752;--gold:#e5c37f;--muted:#758286;--line:#c9cbc3;--attested:#cde2d9;--inferred:#dcd8eb;--hypothesis:#f1dfb8;--experimental:#f2d5c6}
+*{box-sizing:border-box}
+html{background:var(--night);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;min-height:100vh;background:var(--paper)}
+button,input,select{font:inherit}
+a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,iframe:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:8px 12px;background:var(--white)}.skip:focus{top:12px}
+.masthead{position:sticky;top:0;z-index:10;min-height:74px;padding:10px clamp(14px,3vw,42px);display:grid;grid-template-columns:minmax(160px,.7fr) minmax(0,2fr) minmax(90px,.45fr);align-items:center;gap:20px;background:#101b25f5;color:#f5f2ea;border-bottom:1px solid #ffffff25;backdrop-filter:blur(12px)}
+.wordmark{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:850;letter-spacing:.18em;text-decoration:none;white-space:nowrap}.wordmark i{display:grid;place-items:center;width:25px;height:25px;border:1px solid var(--copper);color:var(--gold);font:normal 11px Georgia,serif}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;background:#ffffff0b;border:1px solid #ffffff19}
+.tab{min-height:38px;border:0;background:transparent;color:#c3ceca;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.02em;transition:background .15s,color .15s}
+.tab:hover{color:white;background:#ffffff12}.tab[aria-selected="true"]{color:var(--night);background:var(--gold)}
+.inventory{text-align:right;color:#9eb0aa;font-size:9px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.screen{min-height:calc(100vh - 74px);padding:clamp(24px,4vh,46px) clamp(18px,5vw,76px) 50px}
+.screen[hidden]{display:none}
+.inner{width:min(1220px,100%);margin:0 auto}
+.eyebrow,.kicker{color:var(--sea);font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.play-screen{min-height:calc(100vh - 74px);padding-top:22px;padding-bottom:24px;background:radial-gradient(ellipse at 68% 42%,#23434a 0,#172d37 32%,#101b25 72%);color:#f4f1e8}
+.play-layout{display:grid;grid-template-columns:minmax(250px,.66fr) minmax(0,1.34fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1440px;margin:auto}
+.play-copy{padding:10px 0}.play-copy .eyebrow{color:#a8c4ba}.object-number{display:flex;align-items:center;gap:10px;color:#d9b17c;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.object-number:before{content:"";width:28px;height:1px;background:var(--copper)}
+h1{max-width:500px;margin:17px 0 15px;font:500 clamp(36px,4.2vw,58px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.045em}h1 span{display:block;color:var(--gold);font-style:italic}
+.play-copy p{max-width:410px;margin:0;color:#c1ceca;font-size:14px}.play-start{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 19px}
+.jump{min-height:40px;padding:9px 13px;border:1px solid var(--copper);background:var(--copper);color:#17252b;text-decoration:none;font-size:11px;font-weight:850;cursor:pointer}.jump.alt{background:transparent;color:#f4f1e8;border-color:#78928d}.jump:hover{filter:brightness(1.09)}
+.play-caption{max-width:390px;padding-top:13px;border-top:1px solid #ffffff29;color:#aabbb5;font-size:11px}
+.game-window{min-width:0;border:1px solid #6e8580;background:#e6e8df;box-shadow:0 20px 55px #0005}.game-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;background:#192a34;color:#d4dfd9;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.game-bar b{color:#e6b781}
+.game-window iframe{display:block;width:100%;height:720px;border:0;background:#f6f3eb}.game-foot{padding:8px 12px;background:#192a34;color:#c4d0cb;font-size:10px}
+.screen-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:28px;align-items:end;margin:0 auto 30px;max-width:1220px}.screen-heading h2{margin:9px 0 0;font:500 clamp(35px,4vw,55px)/1.02 Georgia,serif;letter-spacing:-.035em}.screen-heading p{margin:0 0 2px;color:#53656a;font-size:14px}
+.history-screen{background:#e5e3d9}.history-lead{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;margin:24px 0 36px;padding:22px 0;border-top:1px solid #adb4ae;border-bottom:1px solid #adb4ae}.history-lead p{margin:0;color:#344a50}.history-thesis{padding-left:22px;border-left:3px solid var(--copper);font:500 21px/1.28 Georgia,serif}
+.name-band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #9fa9a4;border-bottom:1px solid #9fa9a4}.name-item{min-height:112px;padding:14px 14px 13px 0}.name-item+.name-item{padding-left:14px;border-left:1px solid #bdc3bc}.name-item strong{display:block;font:500 18px/1.1 Georgia,serif}.name-item span{display:block;margin-top:8px;color:#627377;font-size:11px;line-height:1.4}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:40px 0 0;padding-top:18px;border-top:2px solid #6f8883}.timeline-item{position:relative;padding:13px 18px 0 0}.timeline-item:before{content:"";position:absolute;top:-25px;left:0;width:11px;height:11px;border:3px solid #e5e3d9;border-radius:50%;background:var(--copper);box-shadow:0 0 0 1px var(--copper)}.timeline-date{color:var(--sea);font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.timeline-item h3{margin:8px 0 7px;font:500 19px/1.12 Georgia,serif}.timeline-item p{margin:0 0 8px;color:#58696d;font-size:12px}.source-jump{padding:0;border:0;background:none;color:#286665;text-decoration:underline;text-underline-offset:3px;font-size:10px;font-weight:750;cursor:pointer}
+.history-close{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:28px;padding:16px 0;border-top:1px solid #9fa9a4}.history-close strong{color:#a14d36;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.history-close p{max-width:760px;margin:0;font-size:13px}
+.rules-screen{background:#f4f2eb}.rule-split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px;border-top:1px solid #9aa8a2;border-bottom:1px solid #9aa8a2}.rule-side{padding:21px clamp(16px,2.4vw,32px) 28px 0}.rule-side+.rule-side{padding-left:clamp(16px,2.4vw,32px);border-left:1px solid #b5bdb6}.rule-side h3{margin:13px 0 6px;font:500 28px Georgia,serif}.rule-side>p{margin:0 0 14px;color:#647477;font-size:12px}
+.rule-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:13px;padding:12px 0;border-top:1px solid #d0d2ca}.rule-row strong{font:500 15px/1.2 Georgia,serif}.rule-row p{margin:0;color:#52666a;font-size:12px}.rule-row .source-jump{display:block;margin-top:5px}
+.status{display:inline-flex;align-items:center;width:max-content;padding:4px 7px;color:#13232a;font-size:9px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}.status small{margin-left:4px;font-size:9px;font-weight:650;letter-spacing:0;text-transform:none}.status.attested{background:var(--attested)}.status.inferred{background:var(--inferred)}.status.hypothesis{background:var(--hypothesis)}.status.experimental{background:var(--experimental)}
+.source-screen{background:#142630;color:#f2f0e9}.source-screen .screen-heading p{color:#bdcbc6}.source-tools{display:flex;gap:10px;align-items:center;margin:24px 0 0;padding:12px 0;border-top:1px solid #52666a;border-bottom:1px solid #52666a}.source-tools input,.source-tools select{min-height:37px;padding:7px 10px;border:1px solid #53696d;background:#1a3039;color:#f4f1e8}.source-tools input{flex:1;min-width:120px}.source-tools select{max-width:190px}
+.source-list{border-top:1px solid #53666a}.source-item{border-bottom:1px solid #53666a}.source-item[hidden]{display:none}.source-item summary{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(100px,.44fr) 22px;gap:12px;align-items:center;padding:13px 2px;cursor:pointer;list-style:none}.source-item summary::-webkit-details-marker{display:none}.source-item summary:after{content:"＋";color:var(--gold);font-size:16px}.source-item[open] summary:after{content:"−"}.source-id{color:var(--gold);font-size:10px;font-weight:850;letter-spacing:.1em}.source-title{font:500 17px/1.2 Georgia,serif}.source-status{color:#aebdb8;font-size:10px;text-align:right}.source-body{max-width:900px;padding:0 36px 17px 62px;color:#c2ceca;font-size:12px}.source-reading{margin:8px 0 12px;padding-left:13px;border-left:2px solid var(--copper)}.source-reading p,.source-body p{margin:7px 0}.source-reading strong{color:#e8bc83}.source-body a{display:inline-block;margin-top:6px;color:#edbd82;overflow-wrap:anywhere}
+.experiment-screen{background:#dedfd6}.experiment-top{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:30px;align-items:start}.experiment-intro{padding:2px 0}.experiment-intro h2{margin:8px 0 13px;font:500 clamp(35px,4vw,54px)/1.04 Georgia,serif;letter-spacing:-.035em}.experiment-intro p{max-width:460px;color:#53666a;font-size:14px}.method-strip{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border-top:1px solid #9da9a2;border-bottom:1px solid #9da9a2}.method-strip article{padding:12px 12px 13px 0}.method-strip article+article{padding-left:14px;border-left:1px solid #b4bcb5}.method-strip b{display:block;color:#a4543a;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.method-strip h3{margin:6px 0;font:500 17px Georgia,serif}.method-strip p{margin:0;color:#5e7072;font-size:11px}
+.chart-panel{padding:20px;background:#f7f6f0;border-left:4px solid var(--sea);box-shadow:0 12px 30px #172a3312}.chart-title{font:500 21px Georgia,serif}.chart-caption{color:#66777a;font-size:10px}.chart-row{display:grid;grid-template-columns:74px minmax(80px,1fr) 52px;gap:9px;align-items:center;margin:18px 0}.chart-label{font-size:11px;font-weight:850}.stack{display:flex;height:24px;background:#cfd4ce;overflow:hidden}.stack span{height:100%;min-width:0}.no-pieces{background:#276b68}.no-legal{background:#8aa79b}.turn-cap{background:var(--copper)}.chart-total{text-align:right;font-size:11px}.chart-details{margin:-12px 0 14px 83px;color:#66777a;font-size:10px}.legend{display:flex;flex-wrap:wrap;gap:8px 15px;padding-top:10px;border-top:1px solid #d1d2ca;color:#53666a;font-size:10px}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:9px;height:9px}.swatch.no-pieces{background:#276b68}.swatch.no-legal{background:#8aa79b}.swatch.turn-cap{background:var(--copper)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:16px;background:#c8ccc4}.metric{padding:9px 8px;background:#eeeee7}.metric b{display:block;font:500 20px Georgia,serif}.metric span{display:block;margin-top:3px;color:#657579;font-size:9px;line-height:1.25}
+.experiment-notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;padding-top:16px;border-top:1px solid #aeb6ae}.experiment-notes h3{margin:0 0 5px;font:500 19px Georgia,serif}.experiment-notes p{margin:0;color:#56696d;font-size:12px}.csv-link{display:inline-block;margin-top:9px;color:#276b68;font-size:11px;font-weight:800;text-underline-offset:3px}
+.team-slot{margin-top:24px;padding:14px 0;border-top:2px dashed #aa977e;border-bottom:2px dashed #aa977e}.team-slot strong{color:#9a533a;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.team-slot p{max-width:780px;margin:7px 0 0;color:#58696c;font-size:12px}.question-line{margin-top:22px;padding:17px 0;border-top:1px solid #9ea9a3;font:500 clamp(20px,2.5vw,28px)/1.2 Georgia,serif}
+.no-data{color:#aebdb8;font-size:12px}
+@media(max-width:900px){.masthead{grid-template-columns:1fr auto;gap:9px}.tabs{grid-row:2;grid-column:1/-1}.inventory{grid-column:2;grid-row:1}.play-layout{grid-template-columns:minmax(200px,.7fr) minmax(0,1.3fr);gap:20px}.game-window iframe{height:700px}.screen-heading{grid-template-columns:1fr;gap:10px}.history-lead{gap:20px}.name-band{grid-template-columns:repeat(3,minmax(0,1fr))}.name-item:nth-child(4){border-left:0;padding-left:0}.timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.timeline-item:nth-child(3):before,.timeline-item:nth-child(4):before{top:-25px}.experiment-top{grid-template-columns:1fr}.experiment-intro{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.experiment-intro .kicker,.experiment-intro h2{grid-column:1/-1}.experiment-intro p{margin:0}.method-strip{margin-top:0}}
+@media(min-width:901px) and (max-width:1100px){.masthead{grid-template-columns:1fr auto;gap:8px}.tabs{grid-row:2;grid-column:1/-1}.inventory{grid-column:2;grid-row:1}.play-screen{min-height:calc(100vh - 108px)}}
+@media(max-width:620px){.masthead{position:sticky;grid-template-columns:1fr auto;min-height:0;padding:9px 12px;gap:7px}.wordmark{font-size:10px;letter-spacing:.13em}.wordmark i{width:22px;height:22px}.inventory{font-size:8px}.tabs{gap:2px;padding:3px}.tab{min-height:35px;font-size:10px;letter-spacing:0}.screen{padding:24px 16px 34px}.play-screen{padding:21px 12px 24px}.play-layout{grid-template-columns:1fr;gap:15px}.play-copy{padding:0}.object-number{font-size:9px}.play-copy h1{max-width:none;margin:11px 0 8px;font-size:37px}.play-copy h1 span{display:inline;margin-left:5px}.play-copy p{font-size:12px}.play-start{margin:12px 0 0}.jump{min-height:34px;padding:7px 10px;font-size:10px}.play-caption{display:none}.game-window{margin:0 -1px}.game-bar{padding:7px 9px;font-size:8px}.game-window iframe{height:700px}.game-foot{font-size:9px}.screen-heading{margin-bottom:20px}.screen-heading h2{font-size:37px}.screen-heading p{font-size:12px}.history-lead{grid-template-columns:1fr;gap:13px;margin:18px 0 24px;padding:16px 0}.history-thesis{font-size:18px}.name-band{grid-template-columns:1fr 1fr}.name-item{min-height:90px;padding:12px 9px 10px 0}.name-item+.name-item{padding-left:9px}.name-item:nth-child(odd){border-left:0;padding-left:0}.name-item:nth-child(even){border-left:1px solid #bdc3bc}.name-item strong{font-size:16px}.name-item span{font-size:10px}.timeline{grid-template-columns:1fr;gap:14px;margin-top:27px;padding-top:6px;border-top:0;border-left:2px solid #6f8883}.timeline-item{padding:0 0 0 16px}.timeline-item:before,.timeline-item:nth-child(3):before,.timeline-item:nth-child(4):before{top:0;left:-7px}.timeline-item h3{margin:4px 0;font-size:17px}.timeline-item p{font-size:11px}.history-close{grid-template-columns:1fr;gap:5px}.rule-split{grid-template-columns:1fr;margin-top:20px}.rule-side{padding:16px 0 22px}.rule-side+.rule-side{padding:18px 0 20px;border-left:0;border-top:1px solid #b5bdb6}.rule-side h3{font-size:24px}.rule-row{grid-template-columns:78px minmax(0,1fr);gap:9px}.rule-row p{font-size:11px}.source-tools{align-items:stretch;flex-direction:column}.source-tools select{max-width:none}.source-item summary{grid-template-columns:35px minmax(0,1fr) 18px;gap:8px;padding:11px 0}.source-title{font-size:14px}.source-status{grid-column:2;text-align:left;font-size:9px}.source-body{padding:0 24px 15px 43px;font-size:11px}.experiment-intro{display:block}.experiment-intro h2{font-size:37px}.experiment-intro p{font-size:12px}.method-strip h3{font-size:15px}.method-strip p{font-size:10px}.chart-panel{padding:13px}.chart-title{font-size:18px}.chart-row{grid-template-columns:61px minmax(60px,1fr) 45px;gap:6px}.chart-details{margin-left:67px}.metrics{grid-template-columns:repeat(2,1fr)}.metric b{font-size:18px}.experiment-notes{grid-template-columns:1fr;gap:13px}.question-line{font-size:22px}}
+/* Restrained exhibition palette and editorial layout. */
+:root{
+  --night:#242320;--night2:#34312d;--ink:#252421;--paper:#eceae2;--white:#f7f5ef;
+  --sea:#5a5852;--sea-light:#d9d6cd;--copper:#8a6254;--gold:#625b53;
+  --muted:#77736d;--line:#c5c1b8;--attested:#e6e3da;--inferred:#e6e3da;
+  --hypothesis:#e6e3da;--experimental:#e6e3da;
+}
+html{background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+body{background:var(--paper);color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,iframe:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.masthead{
+  min-height:70px;padding:10px clamp(18px,4vw,56px);gap:clamp(14px,2.4vw,34px);
+  grid-template-columns:auto minmax(0,1fr) auto;background:var(--paper);color:var(--ink);
+  border-bottom:1px solid var(--line);backdrop-filter:none
+}
+.wordmark{font-size:11px;letter-spacing:.2em;color:var(--ink)}
+.wordmark i{width:24px;height:24px;border-color:var(--copper);color:var(--copper)}
+.tabs{display:flex;justify-content:center;gap:clamp(8px,1.8vw,25px);padding:0;border:0;background:transparent}
+.tab{
+  min-height:38px;padding:0 2px;border-bottom:1px solid transparent;
+  color:#625f59;background:transparent;font-size:11px;font-weight:600;letter-spacing:.01em
+}
+.tab:hover,.tab[aria-selected="true"]{color:var(--ink);background:transparent}
+.tab[aria-selected="true"]{border-bottom-color:var(--copper)}
+.inventory{color:#77736d;font-size:8px;letter-spacing:.13em}
+.screen{min-height:calc(100vh - 70px);padding:clamp(28px,5vh,54px) clamp(18px,5vw,76px) 58px}
+.inner{width:min(1160px,100%)}
+.eyebrow,.kicker{color:#66635d;font-size:9px;font-weight:700;letter-spacing:.16em}
+.play-screen{min-height:calc(100vh - 70px);padding-top:16px;padding-bottom:30px;background:var(--paper);color:var(--ink)}
+.play-layout{display:block;max-width:1280px}
+.play-copy{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.75fr);
+  align-items:end;gap:6px 42px;margin:0 auto 18px;padding:0 0 16px;
+  border-bottom:1px solid var(--line)
+}
+.play-copy .eyebrow{grid-column:1;grid-row:1;color:#68645e}
+.object-number{
+  grid-column:2;grid-row:1;justify-self:end;gap:0;color:var(--copper);
+  font-size:9px;letter-spacing:.13em
+}
+.object-number:before{display:none}
+h1,.screen-heading h2,.rule-side h3,.timeline-item h3,.chart-title,
+.method-strip h3,.experiment-notes h3,.question-line{
+  font-family:Georgia,"Times New Roman",serif;font-weight:400
+}
+h1{
+  grid-column:1;grid-row:2;max-width:700px;margin:3px 0 0;
+  color:var(--ink);font-size:clamp(34px,3.8vw,48px);line-height:1.04;letter-spacing:-.035em
+}
+h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
+.play-copy p{
+  grid-column:2;grid-row:2;max-width:400px;margin:0 0 2px;
+  color:#5f5c56;font-size:13px
+}
+.play-start{grid-column:2;grid-row:3;justify-self:end;display:flex;margin:0}
+.jump{
+  min-height:0;padding:0 0 2px;border:0;border-bottom:1px solid var(--copper);
+  background:transparent;color:var(--ink);font-size:10px;font-weight:600
+}
+.jump:hover{background:transparent;filter:none;color:var(--copper)}
+.play-caption{
+  display:none;
+  grid-column:1;grid-row:3;justify-self:start;max-width:400px;padding:0;border:0;
+  color:#77736d;font-size:10px;text-align:left
+}
+.game-window{border:0;background:transparent;box-shadow:none}
+.game-bar{
+  min-height:32px;padding:7px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:transparent;color:#625f59;font-size:9px
+}
+.game-bar b{color:var(--copper);font-weight:600}
+.game-window iframe{height:650px;background:var(--white)}
+.game-window iframe[hidden]{display:none}
+.game-window .game-bar,.game-window .game-foot{display:none}
+.game-exit{display:none;padding:3px 0;border:0;border-bottom:1px solid var(--copper);background:transparent;color:var(--ink);font-size:10px;font-weight:650;cursor:pointer}
+.game-active .play-screen{padding-top:10px}
+.game-active .play-layout{display:block}
+.game-active .play-copy{display:none}
+.game-active .site-footer{display:none}
+.game-active .game-window{width:min(1160px,100%);margin:0 auto}
+.game-active .game-bar{display:flex}
+.game-active .game-exit{display:inline-block}
+.game-active .game-preview,.game-active .preview-label{display:none}
+.game-start-actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.game-start-actions .jump{cursor:pointer}
+.game-start-actions .jump.alt{border-bottom-color:var(--line);color:#615e57}
+.launch-note{margin-top:11px;color:#77736d;font-size:10px}
+.game-active .game-foot{display:block}
+.play-layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.28fr);gap:clamp(24px,5vw,68px);align-items:center}
+.play-copy{display:block;margin:0;padding:0;border:0}
+.play-copy .eyebrow,.play-copy .object-number{display:block;color:#68645e}
+.play-copy .object-number{margin:12px 0 0;font-size:9px}
+.play-copy h1{margin:13px 0 15px;font-size:clamp(36px,4vw,50px)}
+.play-copy h1 span{display:block;margin:0;color:var(--ink)}
+.play-copy p{max-width:380px;color:#5f5c56;font-size:13px}
+.play-start{margin:22px 0 0}
+.game-preview{
+  position:relative;width:min(100%,560px);aspect-ratio:1;margin:0 auto;
+  border:1px solid #393834;background-color:#f6f4ed;
+  background-image:
+    repeating-linear-gradient(0deg,transparent 0 calc(12.5% - 1px),#d0cdc4 calc(12.5% - 1px) 12.5%),
+    repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#d0cdc4 calc(12.5% - 1px) 12.5%)
+}
+.game-preview:after{position:absolute;inset:37.5%;border:1px solid #aaa69d;content:""}
+.preview-label{width:min(100%,560px);margin:9px auto 0;padding-top:7px;border-top:1px solid var(--line);color:#77736d;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.game-foot{padding:8px 0;border-bottom:1px solid var(--line);background:transparent;color:#69665f;font-size:10px}
+.screen-heading{max-width:1160px;margin-bottom:26px;gap:32px}
+.screen-heading h2,.experiment-intro h2{
+  margin:7px 0 0;color:var(--ink);font-size:clamp(34px,3.8vw,48px);
+  line-height:1.04;letter-spacing:-.035em
+}
+.screen-heading p{color:#5f5c56;font-size:13px}
+.history-screen,.rules-screen,.experiment-screen{background:var(--paper)}
+.history-lead{margin:20px 0 30px;padding:18px 0;border-color:var(--line)}
+.history-lead p{color:#4d4a45;font-size:13px}
+.history-thesis{border-left:1px solid var(--copper);font-size:19px}
+.name-band{border-color:var(--line)}
+.name-item{min-height:100px;padding-top:13px}
+.name-item+.name-item{border-color:var(--line)}
+.name-item strong{font-size:16px}
+.name-item span{color:#6e6a63;font-size:10px}
+.timeline{margin-top:34px;border-top:1px solid #79756e}
+.timeline-item:before{
+  top:-24px;width:7px;height:7px;border:0;border-radius:0;background:var(--copper);
+  box-shadow:none
+}
+.timeline-date{color:#6a665f;font-size:9px}
+.timeline-item h3{font-size:18px}
+.timeline-item p{color:#625f59;font-size:11px}
+.source-jump{color:var(--copper);font-size:10px}
+.history-close{margin-top:24px;padding:13px 0;border-color:var(--line)}
+.history-close strong{color:var(--copper);font-size:9px}
+.history-close p{font-size:12px}
+.rule-split{margin-top:22px;border-color:var(--line)}
+.rule-side{padding-top:18px}
+.rule-side+.rule-side{border-color:var(--line)}
+.rule-side h3{font-size:25px}
+.rule-side>p{color:#69665f;font-size:11px}
+.rule-row{border-color:#d6d2c9}
+.rule-row strong{font-size:14px}
+.rule-row p{color:#55524d;font-size:11px}
+.rules-note{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;margin:0 0 22px;padding:15px 0;border-top:1px solid var(--copper);border-bottom:1px solid var(--line)}
+.rules-note h3{margin:0 0 5px;font:400 18px/1.2 Georgia,"Times New Roman",serif}
+.rules-note p{margin:0;color:#5f5c56;font-size:11px}
+.rules-note .status{margin:0 7px 5px 0}
+.guide-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.guide-step{display:grid;grid-template-columns:38px minmax(140px,.42fr) minmax(0,1fr);gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.guide-number{color:var(--copper);font-size:10px;font-weight:700;letter-spacing:.08em}
+.guide-step h3{margin:0;font:400 17px/1.2 Georgia,"Times New Roman",serif}
+.guide-step p{margin:0 0 6px;color:#55524d;font-size:11px}
+.guide-step p:last-child{margin-bottom:0}
+.guide-step .status{margin:0 6px 3px 0}
+.capture-example{display:grid;grid-template-columns:auto auto;gap:8px 13px;align-items:center;margin-top:12px;padding:12px 0;border-top:1px solid var(--line)}
+.capture-example figcaption{grid-column:1/-1;color:#77736d;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.capture-row{display:grid;grid-template-columns:repeat(4,52px);gap:3px}
+.capture-cell{display:grid;place-items:center;align-content:center;aspect-ratio:1;border:1px solid var(--line);background:#f7f5ef;color:#625f59;font-size:8px;text-align:center}
+.capture-cell i{width:18px;height:18px;margin-bottom:3px;border:1px solid #8e8a82;border-radius:50%;background:#faf9f4}
+.capture-cell.black i{border-color:#252421;background:#252421}
+.capture-cell small{font-size:7px;line-height:1.1}
+.capture-arrow{color:#77736d;font-size:9px}
+.guide-tail{margin-top:15px;padding-top:12px;border-top:1px solid var(--line);color:#69665f;font-size:10px}
+.status{
+  display:inline-flex;align-items:baseline;width:max-content;padding:0 0 2px;
+  border-bottom:1px solid var(--copper);background:transparent;color:#5d5953;
+  font-size:9px;font-weight:700;letter-spacing:.05em
+}
+.status small{font-size:9px;color:#77736d}
+.status.attested,.status.inferred,.status.hypothesis,.status.experimental{background:transparent}
+.source-screen{background:#242320;color:#f2f0e9}
+.source-screen .screen-heading p{color:#c1beb6}
+.source-screen .kicker{color:#c2b9ae}
+.source-screen .screen-heading h2{color:#f2f0e9}
+.source-tools{margin-top:20px;padding:9px 0;border-color:#5a5751}
+.source-tools input,.source-tools select{
+  min-height:36px;padding:7px 5px;border:0;border-bottom:1px solid #77736d;
+  border-radius:0;background:transparent;color:#f2f0e9;font-size:12px
+}
+.source-tools input::placeholder{color:#aaa69e}
+.source-tools select{max-width:190px}
+.source-tools select option{background:#242320;color:#f2f0e9}
+.source-list{border-color:#5a5751}
+.source-item{border-color:#5a5751}
+.source-item summary{grid-template-columns:42px minmax(0,1fr) minmax(100px,.42fr) 18px;padding:12px 0}
+.source-item summary:after{color:#c1beb6;font-size:14px}
+.source-id{color:#c8b7aa;font-size:9px}
+.source-title{font-size:16px}
+.source-status{color:#aaa69e;font-size:9px}
+.source-body{padding-bottom:15px;color:#d0cdc5;font-size:11px}
+.source-reading{border-color:#9b7568}
+.source-reading strong{color:#e0c3b4}
+.source-body a{color:#e0c3b4}
+.no-data{color:#b4b0a7}
+.experiment-top{gap:38px}
+.experiment-intro h2{font-size:clamp(34px,3.7vw,46px)}
+.experiment-intro p{color:#5e5b55;font-size:13px}
+.method-strip{margin-top:20px;border-color:var(--line)}
+.method-strip article+article{border-color:var(--line)}
+.method-strip b{color:var(--copper);font-size:8px}
+.method-strip h3{font-size:16px}
+.method-strip p{color:#66625c;font-size:10px}
+.chart-panel{padding:4px 0 0;border:0;border-top:1px solid #88847d;background:transparent;box-shadow:none}
+.chart-title{font-size:21px}
+.chart-caption{color:#77736d;font-size:9px}
+.chart-row{margin:15px 0}
+.stack{height:18px;background:#d3d0c8}
+.no-pieces{background:#33322f}
+.no-legal{background:#a9a59b}
+.turn-cap{background:var(--copper)}
+.chart-details{color:#706c65}
+.legend{border-color:var(--line);color:#5e5b55}
+.swatch.no-pieces{background:#33322f}
+.swatch.no-legal{background:#a9a59b}
+.swatch.turn-cap{background:var(--copper)}
+.metrics{background:var(--line)}
+.metric{padding:9px;background:var(--paper)}
+.metric b{font-size:19px}
+.metric span{color:#6e6a63}
+.experiment-notes{margin-top:25px;border-color:var(--line)}
+.experiment-notes h3{font-size:18px}
+.experiment-notes p{color:#5f5c56;font-size:11px}
+.csv-link{color:var(--copper)}
+.team-slot{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.team-slot strong{color:var(--copper);font-size:9px}
+.team-slot p{color:#5f5c56}
+.question-line{border-color:var(--line);font-size:23px}
+.site-footer{
+  max-width:none;margin:0;padding:13px clamp(18px,5vw,76px);
+  border-top:1px solid var(--line);background:var(--paper);color:#77736d;
+  text-align:left;font-size:9px;letter-spacing:.03em
+}
+@media(max-width:900px){
+  .masthead{grid-template-columns:auto minmax(0,1fr) auto}
+  .tabs{grid-row:auto;grid-column:auto}
+  .inventory{grid-row:auto;grid-column:auto}
+  .play-layout{grid-template-columns:minmax(210px,.75fr) minmax(0,1.25fr);gap:24px}
+  .game-window iframe{height:650px}
+  .name-band{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .name-item:nth-child(4){border-left:0;padding-left:0}
+}
+@media(max-width:700px){
+  .masthead{grid-template-columns:1fr auto;gap:6px 12px}
+  .tabs{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .inventory{grid-column:2;grid-row:1}
+  .tab{min-height:34px;padding:0 1px;font-size:10px}
+}
+@media(max-width:620px){
+  .screen{padding:24px 17px 36px}
+  .play-screen{padding:18px 14px 28px}
+  .play-layout{grid-template-columns:1fr;gap:13px}
+  .play-copy .eyebrow,.play-copy .object-number{display:inline-block;font-size:8px}
+  .play-copy .object-number{margin:0 0 0 8px}
+  .play-copy h1{margin:8px 0;font-size:31px;line-height:1.05}
+  .play-copy h1 span{display:inline;margin-left:5px}
+  .play-copy p{max-width:420px;font-size:11px}
+  .play-start{justify-self:start;margin-top:11px}
+  .game-preview,.preview-label{width:min(100%,340px)}
+  .game-start-actions{gap:9px 16px}
+  .launch-note{grid-column:1/-1;margin-top:4px}
+  .game-active .play-screen{padding:8px 8px 22px}
+  .game-active .game-bar{padding:6px 0}
+  .game-active .game-window iframe{height:760px}
+  .play-caption{display:none}
+  .game-window{margin:0}
+  .game-bar{font-size:8px}
+  .game-window iframe{height:760px}
+  .game-foot{font-size:9px}
+  .screen-heading{margin-bottom:20px;gap:9px}
+  .screen-heading h2,.experiment-intro h2{font-size:34px}
+  .screen-heading p{font-size:12px}
+  .history-lead{grid-template-columns:1fr;gap:13px;margin:16px 0 22px;padding:14px 0}
+  .history-thesis{font-size:17px}
+  .name-band{grid-template-columns:1fr 1fr}
+  .name-item{min-height:82px;padding:10px 9px 9px 0}
+  .name-item+.name-item{padding-left:9px}
+  .name-item:nth-child(odd){border-left:0;padding-left:0}
+  .name-item:nth-child(even){border-left:1px solid var(--line)}
+  .name-item strong{font-size:15px}
+  .name-item span{font-size:9px}
+  .timeline{grid-template-columns:1fr;gap:14px;margin-top:24px;padding:0 0 0 15px;border-top:0;border-left:1px solid #79756e}
+  .timeline-item{padding:0}
+  .timeline-item:before,.timeline-item:nth-child(3):before,.timeline-item:nth-child(4):before{top:0;left:-19px}
+  .timeline-item h3{margin:4px 0;font-size:16px}
+  .timeline-item p{font-size:10px}
+  .history-close{grid-template-columns:1fr;gap:5px}
+  .rule-split{grid-template-columns:1fr;margin-top:16px}
+  .rule-side{padding:14px 0 20px}
+  .rule-side+.rule-side{padding:17px 0 18px;border-left:0;border-top:1px solid var(--line)}
+  .rule-side h3{font-size:22px}
+  .rule-row{grid-template-columns:76px minmax(0,1fr);gap:8px}
+  .rule-row p{font-size:10px}
+  .rules-note{grid-template-columns:1fr;gap:11px}
+  .guide-step{grid-template-columns:24px minmax(0,1fr);gap:7px 11px;padding:12px 0}
+  .guide-step h3{font-size:15px}
+  .guide-step>div:last-child{grid-column:2}
+  .capture-example{grid-template-columns:1fr}
+  .capture-example figcaption{grid-column:1}
+  .capture-row{grid-template-columns:repeat(4,minmax(45px,58px))}
+  .capture-arrow{padding-left:0}
+  .source-tools{align-items:stretch;flex-direction:column}
+  .source-tools select{max-width:none}
+  .source-item summary{grid-template-columns:32px minmax(0,1fr) 17px;gap:8px;padding:10px 0}
+  .source-title{font-size:14px}
+  .source-status{grid-column:2;text-align:left;font-size:9px}
+  .source-body{padding:0 22px 14px 40px;font-size:10px}
+  .experiment-intro{display:block}
+  .experiment-intro h2{font-size:34px}
+  .experiment-intro p{font-size:12px}
+  .method-strip h3{font-size:14px}
+  .method-strip p{font-size:9px}
+  .chart-title{font-size:18px}
+  .chart-row{grid-template-columns:58px minmax(50px,1fr) 42px;gap:6px}
+  .chart-details{margin-left:64px;font-size:9px}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .experiment-notes{grid-template-columns:1fr;gap:13px}
+  .question-line{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#panel-play">К экспонату</a>
+<header class="masthead">
+  <a class="wordmark" href="#panel-play" aria-label="DIAGRAMMA, вкладка Играть"><i>01</i> DIAGRAMMA</a>
+  <nav class="tabs" role="tablist" aria-label="Разделы микроэкспоната">
+    <button class="tab" id="tab-play" type="button" role="tab" aria-controls="panel-play" aria-selected="true" tabindex="0" data-tab="play">Играть</button>
+    <button class="tab" id="tab-history" type="button" role="tab" aria-controls="panel-history" aria-selected="false" tabindex="-1" data-tab="history">История</button>
+    <button class="tab" id="tab-rules" type="button" role="tab" aria-controls="panel-rules" aria-selected="false" tabindex="-1" data-tab="rules">Правила</button>
+    <button class="tab" id="tab-sources" type="button" role="tab" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources">Источники</button>
+    <button class="tab" id="tab-experiment" type="button" role="tab" aria-controls="panel-experiment" aria-selected="false" tabindex="-1" data-tab="experiment">Эксперимент</button>
+  </nav>
+  <div class="inventory">Экспонат 01<br>Полисоподобная модель</div>
+</header>
+
+<main id="exhibit">
+  <section class="screen play-screen" id="panel-play" role="tabpanel" aria-labelledby="tab-play">
+    <div class="play-layout">
+      <div class="play-copy">
+        <div class="eyebrow">Интерактивная реконструкция · 01</div>
+        <div class="object-number">Игровая версия экспоната</div>
+        <h1>Сыграй.<span>Разберись.</span></h1>
+        <p>Выберите короткую партию или учебный пример захвата. Игровая доска и условия завершения — экспериментальная реконструкция, а не древняя инструкция.</p>
+        <div class="play-start game-start-actions">
+          <button class="jump" type="button" data-start-game="standard">Начать партию</button>
+          <button class="jump alt" type="button" data-start-game="tutorial">Учебный сценарий захвата</button>
+          <button class="jump alt" type="button" data-tab-target="rules">К правилам</button>
+        </div>
+        <div class="play-caption">Polis-like модель · ходят по очереди · условие победы выбрано для этой игровой версии.</div>
+      </div>
+      <div class="game-window" id="gameboard">
+        <div class="game-preview" role="img" aria-label="Схема пустого поля модели 8 на 8; партия ещё не началась"></div>
+        <div class="preview-label">Схема модели · 8×8 · центр 2×2 — экспериментальное решение · партия не начата</div>
+        <div class="game-bar"><span>Партия · экспериментальная игровая версия</span><button class="game-exit" id="exit-game" type="button">Выйти из партии</button></div>
+        <iframe src="digital_lab.html?game=1&amp;embed=1" title="Игровая доска с управлением и счётом" loading="eager" hidden></iframe>
+        <div class="game-foot">Победа, блокировка и ничья — современные игровые соглашения экспоната, не античные правила.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen history-screen" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+    <div class="inner">
+      <header class="screen-heading">
+        <div><div class="kicker">Досье · передача названий</div><h2>Несколько имён.<br>Не одна доказанная игра.</h2></div>
+        <p>Источники сохраняют названия, глоссы и отдельные детали. Они не дают полной инструкции и не доказывают, что diagrammismos, Polis, Cross-Lines, Five Lines и Naumachia — одна игра.</p>
+      </header>
+      <div class="history-lead">
+        <p>В этом проекте <em>diagrammismos</em> — рабочее название исследовательского объекта. Упоминание слова ещё не устанавливает, к какой именно доске и набору правил оно относилось. Сведения о сеточной игре <em>Polis</em> рассматриваются отдельно.</p>
+        <div class="history-thesis"><span class="status hypothesis">hypothesis <small>научная гипотеза</small></span><br>Идентификация спорна: Max Nelson предлагает одну научную интерпретацию связей названий, но она не является консенсусом.<br><button class="source-jump" type="button" data-source-id="S1">Nelson, 2020 · S1 ↗</button></div>
+      </div>
+      <div class="name-band" aria-label="Различаемые названия и термины">
+        <div class="name-item"><strong>diagrammismos</strong><span>Термин в античной лексикографии; значение и референт не дают полной инструкции.</span></div>
+        <div class="name-item"><strong>Polis</strong><span>Pollux описывает сеточную игру и захват; эти сведения относятся к Polis.</span></div>
+        <div class="name-item"><strong>Cross-Lines / Lines</strong><span>Связь с Polis — предмет современной интерпретации, не установленный факт.</span></div>
+        <div class="name-item"><strong>Five Lines</strong><span>Pente grammai обсуждается как отдельная линия реконструкций.</span></div>
+        <div class="name-item"><strong>Naumachia</strong><span>Связь с Ship-Battle обсуждается отдельно от Polis-like сеточной модели.</span></div>
+      </div>
+      <div class="timeline" aria-label="Шкала передачи свидетельств и научных реконструкций">
+        <article class="timeline-item"><div class="timeline-date">IV век до н. э. · фрагмент</div><h3>Philemon fr. 175</h3><p>Фрагмент известен через более позднюю передачу. Реестр ставит вопрос: называет ли он игру или использует общий глагол.</p><button class="source-jump" type="button" data-source-id="P3">Открыть запись P3 ↗</button></article>
+        <article class="timeline-item"><div class="timeline-date">II век н. э. · описания</div><h3>Pollux и Suetonius</h3><p>Pollux фиксирует отдельные термины и описание Polis; фрагмент Suetonius дошёл через Eustathius.</p><button class="source-jump" type="button" data-source-id="P1">Pollux · P1 ↗</button> · <button class="source-jump" type="button" data-source-id="P4">Suetonius · P4 ↗</button></article>
+        <article class="timeline-item"><div class="timeline-date">V–XII века · передача</div><h3>Лексиконы и комментарии</h3><p>Hesychius, Photius и Eustathius передают глоссы и фрагменты; поздний комментарий не равен современному играм руководству.</p><button class="source-jump" type="button" data-source-id="P5">Реестр P5–P7 ↗</button></article>
+        <article class="timeline-item"><div class="timeline-date">1940–2022 · историография</div><h3>Разные реконструкции</h3><p>Austin, Kidd, Ignatiadou, Nelson и другие обсуждают классификацию и идентификацию. Цифровая модель — современный эксперимент.</p><button class="source-jump" type="button" data-source-id="S1">Гипотеза Nelson · S1 ↗</button> · <button class="source-jump" type="button" data-source-id="S2">Kidd · S2 ↗</button></article>
+      </div>
+      <div class="history-close"><strong>Предел знания</strong><p>Нет непрерывной древней инструкции, которая связывала бы все эти названия и задавала поле, старт, движение и победу. Современная модель помогает проверить следствия выбранных правил, но не закрывает пробел в свидетельствах.</p></div>
+    </div>
+  </section>
+
+  <section class="screen rules-screen" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+    <div class="inner">
+      <header class="screen-heading">
+        <div><div class="kicker">Краткое руководство · игровая версия экспоната</div><h2>Как играть<br>в эту версию.</h2></div>
+        <p>Перед вами правила современной игровой реконструкции. Они объясняют работу сайта, а не восстанавливают полную древнюю инструкцию.</p>
+      </header>
+      <aside class="rules-note" aria-label="Статус игровых правил">
+        <div><span class="status experimental">experimental <small>игровое решение проекта</small></span><h3>Это не древняя инструкция</h3><p>Поле, начальная расстановка, первый ход, дальность перемещения и условие окончания выбраны для завершённой партии экспоната. Победа и лимит — игровое соглашение проекта.</p></div>
+        <div><span class="status attested">attested <small>засвидетельствовано</small></span><p>Pollux IX.97–99 сообщает о сеточной игре Polis и захвате фишки окружением. <span class="status inferred">inferred <small>интерпретация</small></span> Перенос этого захвата в Polis-like модель — решение реконструкции, не доказанный факт о Cross-Lines. Свидетельства не устанавливают поле 8×8, старт, движение или правило победы. <button class="source-jump" type="button" data-source-id="P1">Pollux · P1 ↗</button></p></div>
+      </aside>
+      <ol class="guide-list">
+        <li class="guide-step"><span class="guide-number">01</span><h3>Доска и фишки</h3><div><span class="status experimental">experimental <small>поле и старт</small></span><span class="status inferred">inferred <small>30 + 30 — вывод</small></span><p>Поле модели — 8×8. Белые и чёрные фишки ходят по клеткам; в обычном старте по 30 каждого цвета, центральные четыре клетки пусты. Число 30 на сторону — равное деление упомянутых шестидесяти фишек, а не засвидетельствованная стартовая раскладка. <button class="source-jump" type="button" data-source-id="P4">Suetonius · P4 ↗</button></p></div></li>
+        <li class="guide-step"><span class="guide-number">02</span><h3>Чья очередь</h3><div><span class="status experimental">experimental <small>игровое решение</small></span><p>Первыми ходят белые. Затем стороны чередуются: один ход белых, один ход чёрных. Сейчас чей ход, количество фишек и номер хода видны рядом с доской.</p></div></li>
+        <li class="guide-step"><span class="guide-number">03</span><h3>Выбрать и сходить</h3><div><p>Нажмите свою фишку: легальные клетки подсветятся. Нажмите одну из них, чтобы передвинуть фишку. Клик по неподсвеченной клетке не совершает ход; интерфейс сообщит, что ход недопустим.</p></div></li>
+        <li class="guide-step"><span class="guide-number">04</span><h3>Два режима движения</h3><div><span class="status experimental">experimental <small>игровое решение</small></span><p><b>Adjacent:</b> на одну свободную клетку вверх, вниз, влево или вправо. <b>Rook:</b> на любую свободную клетку по прямой в этих направлениях; через занятую клетку перепрыгнуть нельзя. Выбор меняет только дальность хода, не позицию и не очередь.</p></div></li>
+        <li class="guide-step"><span class="guide-number">05</span><h3>Захват фишки</h3><div><span class="status attested">attested <small>описано для Polis</small></span><span class="status inferred">inferred <small>перенос в модель</small></span><p>После хода модель проверяет четыре ортогональных направления от новой клетки. Если сразу за вашей фишкой стоит фишка противника, а за ней — ещё одна ваша, противник зажат и снимается. Один ход может снять фишки в нескольких направлениях. После этого ход переходит сопернику, если партия не завершилась.</p>
+          <figure class="capture-example" aria-label="Схема захвата: белая фишка передвигается на свободную клетку и зажимает чёрную между двумя белыми">
+            <figcaption>Схема реконструкции · ход белых и результат захвата</figcaption>
+            <div class="capture-row"><span class="capture-cell"><i></i><small>Белая</small></span><span class="capture-cell"><small>Пусто</small></span><span class="capture-cell black"><i></i><small>Чёрная</small></span><span class="capture-cell"><i></i><small>Белая</small></span></div>
+            <div class="capture-arrow">Белая идёт на пустую клетку →</div>
+            <div class="capture-row"><span class="capture-cell"><small>Пусто</small></span><span class="capture-cell"><i></i><small>Белая</small></span><span class="capture-cell"><small>Снята</small></span><span class="capture-cell"><i></i><small>Белая</small></span></div>
+          </figure>
+        </div></li>
+        <li class="guide-step"><span class="guide-number">06</span><h3>Как выиграть</h3><div><span class="status experimental">experimental <small>условие экспоната</small></span><p>По правилам этой игровой версии сторона выигрывает, если у соперника не осталось фишек или легальных ходов. Это современная конвенция сайта; историческое условие победы неизвестно.</p></div></li>
+        <li class="guide-step"><span class="guide-number">07</span><h3>Блокировка и ничья</h3><div><span class="status experimental">experimental <small>условие экспоната</small></span><p>Если текущая сторона не может ходить, а у другой ходы есть, выигрывает другая сторона. Если обе заблокированы — ничья. Лимит партии — 200 ходов; если он достигнут без более раннего результата, это ничья. Уже наступившее устранение или блокировка проверяются раньше лимита.</p></div></li>
+        <li class="guide-step"><span class="guide-number">08</span><h3>Новая партия и выход</h3><div><span class="status experimental">experimental <small>инструменты экспоната</small></span><p>«Новая партия» создаёт новую браузерную позицию по seed; «Учебный сценарий» запускает отдельную позицию для показа захвата. «Сбросить партию» возвращает текущую позицию к её началу. Кнопка «Выйти из партии» возвращает к вводному экрану экспоната.</p><p>Seed работает только в браузерной модели и не воспроизводит строки Python CSV. Случайный агент, если выбран, делает случайный легальный ход и не моделирует человеческую или древнюю стратегию.</p></div></li>
+      </ol>
+      <p class="guide-tail">Все современные условия отмечены как experimental. Сохранённая Python v2-модель использует другую задачу: фиксирует терминальные причины и цензурирование, но не назначает победителя.</p>
+    </div>
+  </section>
+
+  <section class="screen source-screen" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+    <div class="inner">
+      <header class="screen-heading">
+        <div><div class="kicker">Архив · 23 записи</div><h2>Каталог свидетельств<br>и исследовательских работ.</h2></div>
+        <p>Для каждой записи доступны локус или страницы, что говорит источник, осторожный вывод, предел утверждения, прямая ссылка и статус проверки из реестра.</p>
+      </header>
+      <div class="source-tools">
+        <input id="source-search" type="search" placeholder="Автор, название, локус…" aria-label="Поиск по каталогу источников">
+        <select id="source-kind" aria-label="Фильтр по типу источника"><option value="all">Все записи</option><option value="Primary">Античные свидетельства</option><option value="Scholarship">Научные работы</option></select>
+        <span id="source-count" class="inventory">Загрузка каталога…</span>
+      </div>
+      <div class="source-list" id="source-list" aria-live="polite"><p class="no-data">Загрузка локального реестра…</p></div>
+    </div>
+  </section>
+
+  <section class="screen experiment-screen" id="panel-experiment" role="tabpanel" aria-labelledby="tab-experiment" hidden>
+    <div class="inner">
+      <div class="experiment-top">
+        <div class="experiment-intro">
+          <div class="kicker">Вычислительная лаборатория · Python v2</div>
+          <h2>Меняем дальность.<br>Сравниваем последствия.</h2>
+          <p>500 парных seed на режим, одинаковые исходные позиции и лимит 3 000 ходов. График строится из сохранённого CSV, отдельно показывает терминальные состояния и цензурированные партии.</p>
+          <div class="method-strip">
+            <article><b>01 · Browser exhibit</b><h3>Партия посетителя</h3><p>Самостоятельное упражнение; отдельный PRNG и современное условие победы. Не входит в CSV.</p></article>
+            <article><b>02 · Python v2</b><h3>Сохранённый расчёт</h3><p>Случайная стратегия, парные seed; терминальная причина без исторического победителя.</p></article>
+          </div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-title">Причины окончания · 500 партий на режим</div>
+          <div class="chart-caption">Сегменты рассчитаны на лету из simulation_v2_500x2.csv.</div>
+          <div id="chart" role="img" aria-label="Терминальные и цензурированные партии по режимам">
+            <div class="chart-row" data-mode="adjacent"><span class="chart-label">Adjacent</span><div class="stack" aria-hidden="true"><span class="no-pieces"></span><span class="no-legal"></span><span class="turn-cap"></span></div><b class="chart-total">—</b></div>
+            <p class="chart-details" data-mode-details="adjacent">Загрузка данных…</p>
+            <div class="chart-row" data-mode="rook"><span class="chart-label">Rook</span><div class="stack" aria-hidden="true"><span class="no-pieces"></span><span class="no-legal"></span><span class="turn-cap"></span></div><b class="chart-total">—</b></div>
+            <p class="chart-details" data-mode-details="rook">Загрузка данных…</p>
+          </div>
+          <div class="legend"><span><i class="swatch no-pieces"></i>Завершились: нет фишек</span><span><i class="swatch no-legal"></i>Завершились: нет хода</span><span><i class="swatch turn-cap"></i>Цензурированы: turn cap</span></div>
+          <div class="metrics">
+            <div class="metric"><b id="adjacent-terminal">—</b><span>Adjacent · терминальные, %</span></div><div class="metric"><b id="rook-terminal">—</b><span>Rook · терминальные, %</span></div>
+            <div class="metric"><b id="adjacent-censored">—</b><span>Adjacent · цензурированы</span></div><div class="metric"><b id="rook-censored">—</b><span>Rook · цензурированы</span></div>
+            <div class="metric"><b id="adjacent-median">—</b><span>Adjacent · медиана ходов</span></div><div class="metric"><b id="rook-median">—</b><span>Rook · медиана ходов</span></div>
+            <div class="metric"><b id="adjacent-captures">—</b><span>Adjacent · среднее взятий</span></div><div class="metric"><b id="rook-captures">—</b><span>Rook · среднее взятий</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="experiment-notes">
+        <article><h3>Как читать результат</h3><p>Терминальное состояние — не историческая победа. Adjacent: 327 no_pieces, 9 no_legal_move, 164 turn_cap. Rook: 413, 17 и 70 соответственно. Остальные партии цензурированы лимитом 3 000 ходов. Разница показывает чувствительность этой конкретной модели к правилу движения.</p><a class="csv-link" href="research/simulation_v2_500x2.csv">Исходный CSV ↗</a></article>
+        <article><h3>Что эксперимент не устанавливает</h3><p>Случайный ход не моделирует людей; поле и старт условны; неизвестно историческое условие победы. Цифры не доказывают, как играли в древности, и не являются частотой исторических побед.</p></article>
+      </div>
+      <div class="team-slot"><strong>Место для самостоятельного вывода команды</strong><p>Авторский итоговый тезис не предоставлен. Участники формулируют его самостоятельно; эта экспозиция не подменяет их вывод или декларацию использования ИИ.</p></div>
+      <div class="question-line">Какое новое свидетельство могло бы различить соседний и дальний ход?</div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">OPERATION DIAGRAMMA · автономный статический микроэкспонат · данные и игра остаются локальными.</footer>
+<script src="research/site_data.js"></script>
+<script>
+(()=>{
+  const tabs=[...document.querySelectorAll('[role="tab"]')];
+  const panels=[...document.querySelectorAll('[role="tabpanel"]')];
+  const frame=document.querySelector('.game-window iframe');
+  let frameReady=false,pendingStart=null;
+  function startGame(scenario){
+    document.body.classList.add('game-active');
+    frame.hidden=false;
+    pendingStart={type:'diagramma-start-game',scenario};
+    if(frameReady){frame.contentWindow.postMessage(pendingStart,'*');pendingStart=null}
+  }
+  function exitGame(){
+    document.body.classList.remove('game-active');
+    frame.hidden=true;
+    pendingStart=null;
+    if(frameReady)frame.contentWindow.postMessage({type:'diagramma-exit-game'},'*');
+  }
+  function activate(name,focus=false){
+    for(const tab of tabs){
+      const active=tab.dataset.tab===name;
+      tab.setAttribute('aria-selected',String(active));
+      tab.tabIndex=active?0:-1;
+    }
+    for(const panel of panels)panel.hidden=panel.id!==`panel-${name}`;
+    if(focus)tabs.find(tab=>tab.dataset.tab===name)?.focus();
+    if(name==='play')frame?.contentWindow?.postMessage({type:'diagramma-exhibit-measure'},'*');
+  }
+  tabs.forEach((tab,index)=>{
+    tab.addEventListener('click',()=>activate(tab.dataset.tab));
+    tab.addEventListener('keydown',event=>{
+      let next=null;
+      if(event.key==='ArrowRight')next=(index+1)%tabs.length;
+      if(event.key==='ArrowLeft')next=(index+tabs.length-1)%tabs.length;
+      if(event.key==='Home')next=0;
+      if(event.key==='End')next=tabs.length-1;
+      if(next!==null){event.preventDefault();activate(tabs[next].dataset.tab,true)}
+    });
+  });
+  document.querySelectorAll('[data-tab-target]').forEach(button=>button.addEventListener('click',()=>activate(button.dataset.tabTarget)));
+  document.querySelectorAll('[data-start-game]').forEach(button=>button.addEventListener('click',()=>startGame(button.dataset.startGame)));
+  document.getElementById('exit-game').addEventListener('click',exitGame);
+  window.addEventListener('message',event=>{
+    if(event.source!==frame.contentWindow)return;
+    if(event.data?.type==='diagramma-exhibit-ready'){
+      frameReady=true;
+      frame.contentWindow.postMessage({type:'diagramma-exhibit-measure'},'*');
+      if(pendingStart){frame.contentWindow.postMessage(pendingStart,'*');pendingStart=null}
+      return;
+    }
+    if(event.data?.type==='diagramma-exhibit-height'){
+      const height=Number(event.data.height);
+      if(Number.isFinite(height)&&height>=300&&height<=1300)frame.style.height=`${Math.ceil(height)}px`;
+    }
+  });
+  const data=window.DIAGRAMMA_SITE_DATA;
+  const fmt=(value,maximum=0)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:maximum}).format(value);
+  if(data){
+    for(const mode of ['adjacent','rook']){
+      const result=data.results[mode];
+      const row=document.querySelector(`.chart-row[data-mode="${mode}"]`);
+      for(const [className,reason] of [['no-pieces','no_pieces'],['no-legal','no_legal_move'],['turn-cap','turn_cap']]){
+        const segment=row.querySelector(`.${className}`);
+        const width=100*result.reasons[reason]/result.n;
+        segment.style.width=`${width}%`;
+        segment.title=`${reason}: ${result.reasons[reason]} из ${result.n}`;
+      }
+      row.querySelector('.chart-total').textContent=`${fmt(result.terminal_percent,1)}%`;
+      row.querySelector('.stack').setAttribute('aria-label',`${result.reasons.no_pieces} без фишек; ${result.reasons.no_legal_move} без хода; ${result.censored} цензурированы`);
+      document.getElementById(`${mode}-terminal`).textContent=`${fmt(result.terminal_percent,1)}%`;
+      document.getElementById(`${mode}-censored`).textContent=`${fmt(result.censored)} / ${fmt(result.n)}`;
+      document.getElementById(`${mode}-median`).textContent=fmt(result.median_turns,1);
+      document.getElementById(`${mode}-captures`).textContent=fmt(result.mean_captures,3);
+      document.querySelector(`[data-mode-details="${mode}"]`).textContent=`no_pieces ${fmt(result.reasons.no_pieces)} · no_legal_move ${fmt(result.reasons.no_legal_move)} · turn_cap ${fmt(result.reasons.turn_cap)}`;
+    }
+    const list=document.getElementById('source-list');
+    const fragment=document.createDocumentFragment();
+    for(const source of data.sources){
+      const details=document.createElement('details');
+      details.className='source-item';
+      details.dataset.kind=source.Class;
+      details.dataset.search=`${source.ID} ${source['Author / ancient source']} ${source['Title / locus']} ${source['Relevant pages / passage']}`.toLowerCase();
+      details.id=`source-${source.ID}`;
+      const summary=document.createElement('summary');
+      const id=document.createElement('span');id.className='source-id';id.textContent=source.ID;
+      const title=document.createElement('span');title.className='source-title';title.textContent=`${source['Author / ancient source']} — ${source['Title / locus']}`;
+      const status=document.createElement('span');status.className='source-status';status.textContent=source.Status;
+      summary.append(id,title,status);
+      const body=document.createElement('div');body.className='source-body';
+      const note=data.exhibit_notes[source.ID];
+      if(note){
+        const reading=document.createElement('div');reading.className='source-reading';
+        for(const [label,value] of [['Что говорит запись',note.says],['Что из этого выводим',note.inference],['Чего это не подтверждает',note.limit]]){
+          const p=document.createElement('p');const strong=document.createElement('strong');strong.textContent=`${label}: `;
+          p.append(strong,document.createTextNode(value));reading.append(p);
+        }
+        body.append(reading);
+      }
+      for(const [label,value] of [['Издание',source['Publication details']],['Локус / страницы',source['Relevant pages / passage']],['Статус проверки / что проверить',source.Status]]){
+        if(!value)continue;const p=document.createElement('p');p.textContent=`${label}: ${value}`;body.append(p);
+      }
+      if(source['What to verify']){const p=document.createElement('p');p.textContent=`Примечание реестра: ${source['What to verify']}`;body.append(p)}
+      if(source.URL){const link=document.createElement('a');link.href=source.URL;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть первичную запись / публикацию ↗';body.append(link)}
+      details.append(summary,body);fragment.append(details);
+    }
+    list.replaceChildren(fragment);
+    const search=document.getElementById('source-search'),kind=document.getElementById('source-kind'),count=document.getElementById('source-count');
+    function filterSources(){
+      const query=search.value.trim().toLowerCase();let shown=0;
+      for(const item of list.querySelectorAll('.source-item')){
+        const visible=(kind.value==='all'||item.dataset.kind===kind.value)&&(!query||item.dataset.search.includes(query));
+        item.hidden=!visible;if(visible)shown++;
+      }
+      count.textContent=`${shown} / ${data.sources.length} записей`;
+    }
+    search.addEventListener('input',filterSources);kind.addEventListener('change',filterSources);filterSources();
+  }else{
+    document.getElementById('source-list').textContent='Локальный реестр не загружен. Пересоберите research/site_data.js.';
+  }
+  document.querySelectorAll('[data-source-id]').forEach(button=>button.addEventListener('click',()=>{
+    activate('sources');
+    const source=document.getElementById(`source-${button.dataset.sourceId}`);
+    if(source){source.open=true;source.scrollIntoView({block:'center',behavior:'smooth'})}
+  }));
+  activate('play');
+})();
+</script>
+</body>
+</html>
