@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Схема учебного захвата на сеточном поле</title>
+  <desc id="desc">Белая фишка перемещается на соседнюю клетку; чёрная фишка оказывается между ней и второй белой фишкой. Это схема модели, не древняя позиция.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8" fill="none" stroke="#98664d" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="800" fill="#20211e"/>
+  <text x="96" y="35" fill="#c6c1b6" font-family="Arial, sans-serif" font-size="12" letter-spacing="3">СХЕМА РЕКОНСТРУКЦИИ · 8 × 8</text>
+  <rect x="96" y="60" width="608" height="608" fill="#eeece5" stroke="#c6c1b6" stroke-width="1.5"/>
+  <g stroke="#aaa69c" stroke-width="1">
+    <path d="M172 60v608M248 60v608M324 60v608M400 60v608M476 60v608M552 60v608M628 60v608"/>
+    <path d="M96 136h608M96 212h608M96 288h608M96 364h608M96 440h608M96 516h608M96 592h608"/>
+  </g>
+  <g fill="#c6c1b6" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">
+    <text x="134" y="52">A</text><text x="210" y="52">B</text><text x="286" y="52">C</text><text x="362" y="52">D</text>
+    <text x="438" y="52">E</text><text x="514" y="52">F</text><text x="590" y="52">G</text><text x="666" y="52">H</text>
+  </g>
+  <g fill="#c6c1b6" font-family="Arial, sans-serif" font-size="12" text-anchor="middle">
+    <text x="78" y="104">1</text><text x="78" y="180">2</text><text x="78" y="256">3</text><text x="78" y="332">4</text>
+    <text x="78" y="408">5</text><text x="78" y="484">6</text><text x="78" y="560">7</text><text x="78" y="636">8</text>
+  </g>
+  <path d="M286 326h65" fill="none" stroke="#98664d" stroke-width="3" marker-end="url(#arrow)"/>
+  <circle cx="286" cy="326" r="23" fill="#faf9f5" stroke="#292a27" stroke-width="2"/>
+  <circle cx="438" cy="326" r="23" fill="#292a27" stroke="#171815" stroke-width="2"/>
+  <circle cx="514" cy="326" r="23" fill="#faf9f5" stroke="#292a27" stroke-width="2"/>
+  <text x="96" y="720" fill="#c6c1b6" font-family="Arial, sans-serif" font-size="13">Ход белых → зажатие чёрной фишки по правилам модели</text>
+</svg>

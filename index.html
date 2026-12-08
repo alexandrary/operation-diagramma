@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eceae2">
+<meta name="theme-color" content="#20211e">
 <meta name="description" content="Микроэкспонат о Polis-like экспериментальной модели и неполных свидетельствах об античных играх.">
 <title>DIAGRAMMA — микроэкспонат</title>
 <style>
@@ -371,6 +371,7 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="exhibit.css">
 </head>
 <body>
 <a class="skip" href="#panel-play">К экспонату</a>
@@ -402,8 +403,10 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
         <div class="play-caption">Polis-like модель · ходят по очереди · условие победы выбрано для этой игровой версии.</div>
       </div>
       <div class="game-window" id="gameboard">
-        <div class="game-preview" role="img" aria-label="Схема пустого поля модели 8 на 8; партия ещё не началась"></div>
-        <div class="preview-label">Схема модели · 8×8 · центр 2×2 — экспериментальное решение · партия не начата</div>
+        <div class="game-preview" role="img" aria-label="Схема учебного захвата на поле восемь на восемь: белые двигаются на одну клетку и зажимают чёрную фишку">
+          <img src="assets/capture-position.svg" alt="" aria-hidden="true">
+        </div>
+        <div class="preview-label">Схема модели · учебная позиция захвата · не древняя стартовая расстановка</div>
         <div class="game-bar"><span>Партия · экспериментальная игровая версия</span><button class="game-exit" id="exit-game" type="button">Выйти из партии</button></div>
         <iframe src="digital_lab.html?game=1&amp;embed=1" title="Игровая доска с управлением и счётом" loading="eager" hidden></iframe>
         <div class="game-foot">Победа, блокировка и ничья — современные игровые соглашения экспоната, не античные правила.</div>
@@ -452,7 +455,32 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
         <li class="guide-step"><span class="guide-number">01</span><h3>Доска и фишки</h3><div><span class="status experimental">experimental <small>поле и старт</small></span><span class="status inferred">inferred <small>30 + 30 — вывод</small></span><p>Поле модели — 8×8. Белые и чёрные фишки ходят по клеткам; в обычном старте по 30 каждого цвета, центральные четыре клетки пусты. Число 30 на сторону — равное деление упомянутых шестидесяти фишек, а не засвидетельствованная стартовая раскладка. <button class="source-jump" type="button" data-source-id="P4">Suetonius · P4 ↗</button></p></div></li>
         <li class="guide-step"><span class="guide-number">02</span><h3>Чья очередь</h3><div><span class="status experimental">experimental <small>игровое решение</small></span><p>Первыми ходят белые. Затем стороны чередуются: один ход белых, один ход чёрных. Сейчас чей ход, количество фишек и номер хода видны рядом с доской.</p></div></li>
         <li class="guide-step"><span class="guide-number">03</span><h3>Выбрать и сходить</h3><div><p>Нажмите свою фишку: легальные клетки подсветятся. Нажмите одну из них, чтобы передвинуть фишку. Клик по неподсвеченной клетке не совершает ход; интерфейс сообщит, что ход недопустим.</p></div></li>
-        <li class="guide-step"><span class="guide-number">04</span><h3>Два режима движения</h3><div><span class="status experimental">experimental <small>игровое решение</small></span><p><b>Adjacent:</b> на одну свободную клетку вверх, вниз, влево или вправо. <b>Rook:</b> на любую свободную клетку по прямой в этих направлениях; через занятую клетку перепрыгнуть нельзя. Выбор меняет только дальность хода, не позицию и не очередь.</p></div></li>
+        <li class="guide-step"><span class="guide-number">04</span><h3>Два режима движения</h3><div><span class="status experimental">experimental <small>игровое решение</small></span><p><b>Adjacent:</b> на одну свободную клетку вверх, вниз, влево или вправо. <b>Rook:</b> на любую свободную клетку по прямой в этих направлениях; через занятую клетку перепрыгнуть нельзя. Выбор меняет только дальность хода, не позицию и не очередь.</p>
+          <figure class="movement-example">
+            <figcaption>Схема модели · легальные направления, без прыжка через фишку</figcaption>
+            <svg viewBox="0 0 430 130" role="img" aria-labelledby="movement-title movement-desc">
+              <title id="movement-title">Сравнение режимов движения</title>
+              <desc id="movement-desc">В режиме Adjacent доступна одна соседняя клетка. В режиме Rook доступны свободные клетки по прямой до занятой клетки, через которую нельзя перепрыгнуть.</desc>
+              <text x="0" y="42" class="move-label">Adjacent</text>
+              <text x="0" y="102" class="move-label">Rook</text>
+              <g class="move-lane" transform="translate(82 14)">
+                <rect x="0" y="0" width="40" height="40"/><rect x="40" y="0" width="40" height="40"/>
+                <rect class="move-target" x="80" y="0" width="40" height="40"/><rect x="120" y="0" width="40" height="40"/>
+                <rect x="160" y="0" width="40" height="40"/><rect x="200" y="0" width="40" height="40"/>
+                <rect x="240" y="0" width="40" height="40"/><rect x="280" y="0" width="40" height="40"/>
+                <circle class="move-piece move-white" cx="60" cy="20" r="11"/>
+              </g>
+              <g class="move-lane" transform="translate(82 74)">
+                <rect x="0" y="0" width="40" height="40"/><rect x="40" y="0" width="40" height="40"/>
+                <rect class="move-target" x="80" y="0" width="40" height="40"/><rect class="move-target" x="120" y="0" width="40" height="40"/>
+                <rect class="move-target" x="160" y="0" width="40" height="40"/><rect x="200" y="0" width="40" height="40"/>
+                <rect x="240" y="0" width="40" height="40"/><rect x="280" y="0" width="40" height="40"/>
+                <circle class="move-piece move-white" cx="60" cy="20" r="11"/>
+                <circle class="move-piece move-black" cx="220" cy="20" r="11"/>
+              </g>
+            </svg>
+          </figure>
+        </div></li>
         <li class="guide-step"><span class="guide-number">05</span><h3>Захват фишки</h3><div><span class="status attested">attested <small>описано для Polis</small></span><span class="status inferred">inferred <small>перенос в модель</small></span><p>После хода модель проверяет четыре ортогональных направления от новой клетки. Если сразу за вашей фишкой стоит фишка противника, а за ней — ещё одна ваша, противник зажат и снимается. Один ход может снять фишки в нескольких направлениях. После этого ход переходит сопернику, если партия не завершилась.</p>
           <figure class="capture-example" aria-label="Схема захвата: белая фишка передвигается на свободную клетку и зажимает чёрную между двумя белыми">
             <figcaption>Схема реконструкции · ход белых и результат захвата</figcaption>
