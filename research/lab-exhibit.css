@@ -149,3 +149,64 @@ footer { color: #68655e; font-size: 11px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+:root {
+  --lab-font-display: "Charter", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --lab-font-body: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  font-family: var(--lab-font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+h1, .panel h2, .panel h3 {
+  font-family: var(--lab-font-display);
+  font-weight: 400;
+}
+h1 { font-size: clamp(32px, 4vw, 46px); line-height: 1.1; }
+.panel h2 { font-size: 28px; line-height: 1.2; }
+.panel h3 { font-size: 21px; line-height: 1.25; }
+header .kicker, .field, .btn, .tag, .game-label {
+  font-family: var(--lab-font-body);
+  text-transform: none;
+  letter-spacing: .02em;
+}
+header .kicker { font-size: 12px; }
+header p, .notice, .field, select, input, .btn,
+.legend, .status, .pill, .evidence article,
+.game-rules, .small, .idle-prompt p, footer {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.notice { padding-top: 12px; padding-bottom: 12px; }
+.field select, .field input, select, input { font-size: 14px; }
+.btn { font-size: 13px; }
+.status { font-size: 14px; }
+.pill { font-size: 12px; }
+.evidence article { font-size: 14px; }
+.tag { font-size: 11px; }
+.game-label { font-size: 12px; }
+.game-rules { font-size: 14px; }
+.small { font-size: 13px; }
+footer { font-size: 12px; }
+
+.embed .field { font-size: 12px; }
+.embed .field select, .embed .field input { font-size: 12px; }
+.embed .btn { font-size: 12px; }
+.embed .legend { font-size: 12px; }
+.embed .status { font-size: 12px; }
+.embed .pill { font-size: 11px; }
+
+@media (max-width: 440px) {
+  .panel h2 { font-size: 25px; }
+  .embed .field { font-size: 11px; }
+  .embed .field select, .embed .field input { font-size: 12px; }
+  .embed .btn { font-size: 11px; }
+  .embed .legend { font-size: 11px; }
+  .embed .status { font-size: 12px; }
+  .embed .pill { font-size: 11px; }
+}

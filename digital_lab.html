@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DIAGRAMMA — игровая версия экспоната</title>
+<title>DIAGRAMMA — игра в браузере</title>
 <style>
 :root{--navy:#142d3b;--ink:#193240;--teal:#256f79;--teal-light:#dceeeB;--coral:#c7694a;--gold:#e1b868;--cream:#f6f3eb;--paper:#fff;--muted:#637982;--line:#dbe0de}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -123,11 +123,11 @@ body.started #idlePrompt{display:none}
 <link rel="stylesheet" href="research/lab-exhibit.css">
 </head>
 <body>
-<header><div class="kicker">OPERATION DIAGRAMMA · GAME EXHIBIT</div><h1>Сыграй в реконструкцию.<br>Потом посмотри, что в ней действительно древнее.</h1><p>Игровая версия экспоната на основе Polis-like модели. Это законченная современная партия с явными экспериментальными правилами — не древняя инструкция.</p></header>
+<header><div class="kicker">Браузерная игра · версия реконструкции</div><h1>Играть в браузере</h1><p>Современная игровая версия на основе Polis-like модели. Её условия выбраны для партии и не являются древней инструкцией.</p></header>
 <main>
-<div class="notice"><b>Игровая версия экспоната · experimental.</b> Поле 8×8, расстановка, первый ход, дальность, условие победы и предел в 200 ходов выбраны для playable-партии. Seed браузера воспроизводит только эту браузерную позицию; он не совпадает с Python seed-for-seed и не связан с сохранённым CSV.</div>
+<div class="notice"><b>Игровая версия · experimental.</b> Поле 8×8, расстановка, первый ход, дальность, условие победы и предел в 200 ходов выбраны для завершённой партии. Seed браузера воспроизводит только эту браузерную позицию; он не совпадает с Python seed-for-seed и не связан с сохранённым CSV.</div>
 <div class="layout">
-<section class="panel" id="lab"><h2>Игровой полигон</h2>
+<section class="panel" id="lab"><h2>Игровая доска</h2>
 <span class="game-label">Экспериментальная реконструкция · 8×8</span>
 <div class="idle-prompt" id="idlePrompt">
 <p>Партия ещё не началась. Выберите игровой режим или откройте учебный пример захвата.</p>
@@ -136,25 +136,25 @@ body.started #idlePrompt{display:none}
 </div>
 <div class="controls">
 <label class="field">Правило движения <select id="mode"><option value="adjacent">Adjacent — на соседнюю клетку</option><option value="rook">Rook — по прямой на свободную клетку</option></select></label>
-<label class="field">Играем <select id="opponentMode"><option value="local">Вдвоём на одном устройстве</option><option value="random">Против случайного агента (чёрные)</option></select></label>
+<label class="field">Режим партии <select id="opponentMode"><option value="local">Вдвоём на одном устройстве</option><option value="random">Против случайного агента (чёрные)</option></select></label>
 <label class="field">Seed браузерной расстановки <input id="seed" type="number" value="17" min="0" max="999999"></label>
 </div>
 <div class="buttons"><button class="btn" id="randomSetup">Новая партия · 30 + 30</button><button class="btn secondary" id="captureSetup">Учебный сценарий захвата</button><button class="btn light" id="reset">Сбросить партию</button><button class="btn light" id="randomMove">Случайный легальный ход</button></div>
 <div id="board" role="grid" aria-label="Игровое поле 8 на 8"></div>
-<div class="legend"><span><i class="dot w"></i>Белые</span><span><i class="dot b"></i>Чёрные</span><span>Ходят по очереди · первыми белые</span></div>
+<div class="legend"><span><i class="dot w"></i>Белые</span><span><i class="dot b"></i>Чёрные</span><span>Белые начинают; затем ходы чередуются.</span></div>
 <div id="status" class="status" aria-live="polite">Загрузка модели…</div>
 <div class="meta"><span class="pill turn-state" id="turnMeta">Ход: 0</span><span class="pill" id="countMeta">Фишки: 0 / 0</span><span class="pill" id="captureMeta">Взятий: 0 / 0</span><span class="pill" id="modelMeta">Модельный режим: adjacent</span></div>
 <div class="game-rules"><p><b>Цель игровой партии:</b> убрать все фишки соперника или лишить его легальных ходов. Если оба игрока заблокированы — ничья; если за 200 ходов нет результата — ничья по лимиту.</p><p><b>Все эти условия — игровые соглашения экспоната, не античные правила.</b></p></div>
 <p class="small">Управление: выберите фишку активной стороны, затем подсвеченную клетку. Стрелки перемещают фокус по доске, Enter/Space выбирают клетку. В режиме агента чёрные делают случайный легальный ход; это не модель человеческой стратегии.</p>
 </section>
 <aside>
-<section class="panel"><h2>Как читать партию</h2><div class="evidence">
-<article><b><span class="tag attested">attested</span> Поддержано о Polis</b>Сетчатая доска и захват фишки окружением засвидетельствованы для Polis. Перенос правила на Cross-Lines остаётся интерпретацией.</article>
-<article><b><span class="tag inferred">inferred</span> Число сторон</b>Свидетельство сообщает 60 фишек двух цветов; 30 на сторону — расчётное предположение.</article>
-<article><b><span class="tag experimental">experimental</span> Результат партии</b>Уничтожение, блокировка, ничья при взаимной блокировке и лимит 200 ходов — конвенции этой игровой версии.</article>
+<section class="panel"><h2>Свидетельства и условия модели</h2><div class="evidence">
+<article><b><span class="tag attested">attested</span> Свидетельства о Polis</b>Сетчатая доска и захват фишки окружением засвидетельствованы для Polis. Перенос правила на Cross-Lines остаётся интерпретацией.</article>
+<article><b><span class="tag inferred">inferred</span> Число фишек</b>Свидетельство сообщает 60 фишек двух цветов; 30 на сторону — расчётное предположение.</article>
+<article><b><span class="tag experimental">experimental</span> Условия окончания</b>Уничтожение, блокировка, ничья при взаимной блокировке и лимит 200 ходов — конвенции этой игровой версии.</article>
 <article><b><span class="tag experimental">experimental</span> Seed</b>Старт воспроизводится в браузере, но не тем же генератором, что Python. Игровая партия не является строкой CSV.</article>
 </div>
-<h3>Открой после игры</h3><p class="small">Ни игровая победа, ни поражение не говорят, что именно так играли в древности. Исследовательский расчёт Python v2 отдельно показывает терминальные состояния и цензурирование, но не назначает победителя.</p><a class="data-link" href="index.html#rules">Правила и основания ↗</a>
+<h3>Ограничения игровой версии</h3><p class="small">Ни игровая победа, ни поражение не говорят, что именно так играли в древности. Исследовательский расчёт Python v2 отдельно показывает терминальные состояния и цензурирование, но не назначает победителя.</p><a class="data-link" href="index.html#rules">Правила и основания ↗</a>
 </section>
 </aside>
 </div>

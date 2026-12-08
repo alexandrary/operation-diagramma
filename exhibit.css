@@ -391,3 +391,117 @@ h1 span { display: block; margin: 5px 0 0; color: #c7c1b6; font-style: italic; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+:root {
+  --font-display: "Charter", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+h1, .screen-heading h2, .history-thesis, .name-item strong,
+.timeline-item h3, .rules-note h3, .guide-step h3,
+.source-title, .experiment-intro h2, .chart-title,
+.method-strip h3, .metric b, .experiment-notes h3, .question-line {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.wordmark { font-size: 12px; letter-spacing: .12em; }
+.inventory { font-size: 12px; letter-spacing: .02em; text-transform: none; }
+.eyebrow, .kicker, .object-number, .timeline-date,
+.history-close strong, .method-strip b, .team-slot strong,
+.game-bar, .preview-label, .capture-example figcaption,
+.movement-example figcaption, .status, .status small, .source-status {
+  text-transform: none;
+  letter-spacing: .02em;
+}
+.eyebrow, .kicker, .object-number { font-size: 12px; }
+.tab { font-size: 13px; }
+
+h1 {
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.04;
+}
+.play-copy p, .screen-heading p, .history-lead p,
+.rules-note p, .guide-step p, .experiment-intro p,
+.experiment-notes p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.jump { font-size: 14px; }
+.play-caption, .preview-label, .game-bar, .game-foot,
+.launch-note, .site-footer {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.screen-heading h2, .experiment-intro h2 {
+  font-size: clamp(36px, 4vw, 48px);
+  line-height: 1.08;
+}
+.history-thesis { font-size: 23px; line-height: 1.4; }
+.name-item strong { font-size: 20px; line-height: 1.2; }
+.name-item span, .timeline-item p, .history-close p,
+.rules-note p, .guide-step p, .experiment-notes p,
+.method-strip p, .team-slot p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.timeline-date, .history-close strong, .method-strip b,
+.team-slot strong, .source-jump, .status, .status small {
+  font-size: 12px;
+}
+.timeline-item h3, .guide-step h3 { font-size: 22px; line-height: 1.25; }
+.rules-note h3 { font-size: 24px; }
+.guide-number { font-size: 13px; }
+.movement-example figcaption, .capture-example figcaption { font-size: 13px; }
+.move-label { font: 12px var(--font-body); }
+.capture-cell { font-size: 11px; }
+.capture-cell small { font-size: 11px; }
+.capture-arrow, .guide-tail { font-size: 13px; }
+.source-tools input, .source-tools select { font-size: 14px; }
+.source-id { font-size: 12px; letter-spacing: .03em; }
+.source-title { font-size: 20px; line-height: 1.3; }
+.source-status, .source-body, .no-data { font-size: 13px; line-height: 1.6; }
+.method-strip h3, .experiment-notes h3 { font-size: 21px; }
+.chart-title { font-size: 26px; }
+.chart-caption, .chart-details, .legend, .chart-label, .chart-total { font-size: 13px; }
+.metric b { font-size: 23px; }
+.metric span { font-size: 12px; line-height: 1.4; }
+.csv-link { font-size: 13px; }
+.team-slot strong { font-size: 12px; }
+.question-line { font-size: clamp(23px, 2.8vw, 34px); }
+
+@media (max-width: 700px) {
+  .wordmark, .inventory { font-size: 11px; }
+  .tab { font-size: 11px; }
+  .tab:last-child { font-size: 10.5px; }
+  .play-copy h1 { font-size: clamp(34px, 9vw, 40px); }
+  .play-copy p, .screen-heading p, .history-lead p,
+  .rules-note p, .guide-step p, .experiment-intro p,
+  .experiment-notes p, .name-item span, .timeline-item p,
+  .history-close p, .method-strip p, .team-slot p {
+    font-size: 14px;
+  }
+  .screen-heading h2, .experiment-intro h2 { font-size: clamp(34px, 8.5vw, 44px); }
+  .history-thesis { font-size: 20px; }
+  .name-item strong { font-size: 18px; }
+  .timeline-item h3, .guide-step h3 { font-size: 20px; }
+  .source-title { font-size: 18px; }
+  .source-status, .source-body { font-size: 12px; }
+  .method-strip h3 { font-size: 18px; }
+  .chart-title { font-size: 22px; }
+  .metric b { font-size: 21px; }
+  .question-line { font-size: 24px; }
+}
+
+@media (max-width: 380px) {
+  .inventory { font-size: 10px; }
+  .tab { font-size: 10px; }
+}

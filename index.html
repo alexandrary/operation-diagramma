@@ -374,42 +374,42 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
 <link rel="stylesheet" href="exhibit.css">
 </head>
 <body>
-<a class="skip" href="#panel-play">К экспонату</a>
+<a class="skip" href="#panel-play">К основному содержимому</a>
 <header class="masthead">
   <a class="wordmark" href="#panel-play" aria-label="DIAGRAMMA, вкладка Играть"><i>01</i> DIAGRAMMA</a>
-  <nav class="tabs" role="tablist" aria-label="Разделы микроэкспоната">
+  <nav class="tabs" role="tablist" aria-label="Разделы сайта">
     <button class="tab" id="tab-play" type="button" role="tab" aria-controls="panel-play" aria-selected="true" tabindex="0" data-tab="play">Играть</button>
     <button class="tab" id="tab-history" type="button" role="tab" aria-controls="panel-history" aria-selected="false" tabindex="-1" data-tab="history">История</button>
     <button class="tab" id="tab-rules" type="button" role="tab" aria-controls="panel-rules" aria-selected="false" tabindex="-1" data-tab="rules">Правила</button>
     <button class="tab" id="tab-sources" type="button" role="tab" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources">Источники</button>
     <button class="tab" id="tab-experiment" type="button" role="tab" aria-controls="panel-experiment" aria-selected="false" tabindex="-1" data-tab="experiment">Эксперимент</button>
   </nav>
-  <div class="inventory">Экспонат 01<br>Полисоподобная модель</div>
+  <div class="inventory">Модель 01<br>игра на сетке</div>
 </header>
 
 <main id="exhibit">
   <section class="screen play-screen" id="panel-play" role="tabpanel" aria-labelledby="tab-play">
     <div class="play-layout">
       <div class="play-copy">
-        <div class="eyebrow">Интерактивная реконструкция · 01</div>
-        <div class="object-number">Игровая версия экспоната</div>
-        <h1>Сыграй.<span>Разберись.</span></h1>
-        <p>Выберите короткую партию или учебный пример захвата. Игровая доска и условия завершения — экспериментальная реконструкция, а не древняя инструкция.</p>
+        <div class="eyebrow">Игровая модель · браузер</div>
+        <div class="object-number">Экспериментальная реконструкция</div>
+        <h1>Играть</h1>
+        <p>Начните партию или откройте учебный сценарий захвата. Поле, расстановка, дальность хода и условие окончания выбраны для этой модели; источники не дают полной инструкции.</p>
         <div class="play-start game-start-actions">
           <button class="jump" type="button" data-start-game="standard">Начать партию</button>
           <button class="jump alt" type="button" data-start-game="tutorial">Учебный сценарий захвата</button>
           <button class="jump alt" type="button" data-tab-target="rules">К правилам</button>
         </div>
-        <div class="play-caption">Polis-like модель · ходят по очереди · условие победы выбрано для этой игровой версии.</div>
+        <div class="play-caption">Белые ходят первыми · условия окончания выбраны для игровой версии.</div>
       </div>
       <div class="game-window" id="gameboard">
         <div class="game-preview" role="img" aria-label="Схема учебного захвата на поле восемь на восемь: белые двигаются на одну клетку и зажимают чёрную фишку">
           <img src="assets/capture-position.svg" alt="" aria-hidden="true">
         </div>
-        <div class="preview-label">Схема модели · учебная позиция захвата · не древняя стартовая расстановка</div>
-        <div class="game-bar"><span>Партия · экспериментальная игровая версия</span><button class="game-exit" id="exit-game" type="button">Выйти из партии</button></div>
+        <div class="preview-label">Учебная позиция · C4→D4, фишка E4 снимается</div>
+        <div class="game-bar"><span>Партия · экспериментальные условия</span><button class="game-exit" id="exit-game" type="button">Выйти из партии</button></div>
         <iframe src="digital_lab.html?game=1&amp;embed=1" title="Игровая доска с управлением и счётом" loading="eager" hidden></iframe>
-        <div class="game-foot">Победа, блокировка и ничья — современные игровые соглашения экспоната, не античные правила.</div>
+        <div class="game-foot">Условия победы и ничьей выбраны для этой версии; источники их не подтверждают.</div>
       </div>
     </div>
   </section>
@@ -417,7 +417,7 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
   <section class="screen history-screen" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
     <div class="inner">
       <header class="screen-heading">
-        <div><div class="kicker">Досье · передача названий</div><h2>Несколько имён.<br>Не одна доказанная игра.</h2></div>
+        <div><div class="kicker">История · упоминания игры</div><h2>Что известно<br>об игре и её названиях?</h2></div>
         <p>Источники сохраняют названия, глоссы и отдельные детали. Они не дают полной инструкции и не доказывают, что diagrammismos, Polis, Cross-Lines, Five Lines и Naumachia — одна игра.</p>
       </header>
       <div class="history-lead">
@@ -437,18 +437,18 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
         <article class="timeline-item"><div class="timeline-date">V–XII века · передача</div><h3>Лексиконы и комментарии</h3><p>Hesychius, Photius и Eustathius передают глоссы и фрагменты; поздний комментарий не равен современному играм руководству.</p><button class="source-jump" type="button" data-source-id="P5">Реестр P5–P7 ↗</button></article>
         <article class="timeline-item"><div class="timeline-date">1940–2022 · историография</div><h3>Разные реконструкции</h3><p>Austin, Kidd, Ignatiadou, Nelson и другие обсуждают классификацию и идентификацию. Цифровая модель — современный эксперимент.</p><button class="source-jump" type="button" data-source-id="S1">Гипотеза Nelson · S1 ↗</button> · <button class="source-jump" type="button" data-source-id="S2">Kidd · S2 ↗</button></article>
       </div>
-      <div class="history-close"><strong>Предел знания</strong><p>Нет непрерывной древней инструкции, которая связывала бы все эти названия и задавала поле, старт, движение и победу. Современная модель помогает проверить следствия выбранных правил, но не закрывает пробел в свидетельствах.</p></div>
+      <div class="history-close"><strong>Что неизвестно</strong><p>Нет непрерывной древней инструкции, которая связывала бы все эти названия и задавала поле, старт, движение и победу. Современная модель помогает проверить следствия выбранных правил, но не закрывает пробел в свидетельствах.</p></div>
     </div>
   </section>
 
   <section class="screen rules-screen" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
     <div class="inner">
       <header class="screen-heading">
-        <div><div class="kicker">Краткое руководство · игровая версия экспоната</div><h2>Как играть<br>в эту версию.</h2></div>
+        <div><div class="kicker">Правила · браузерная версия</div><h2>Правила игровой версии</h2></div>
         <p>Перед вами правила современной игровой реконструкции. Они объясняют работу сайта, а не восстанавливают полную древнюю инструкцию.</p>
       </header>
       <aside class="rules-note" aria-label="Статус игровых правил">
-        <div><span class="status experimental">experimental <small>игровое решение проекта</small></span><h3>Это не древняя инструкция</h3><p>Поле, начальная расстановка, первый ход, дальность перемещения и условие окончания выбраны для завершённой партии экспоната. Победа и лимит — игровое соглашение проекта.</p></div>
+        <div><span class="status experimental">experimental <small>игровое решение проекта</small></span><h3>Условия выбраны для модели</h3><p>Поле, начальная расстановка, первый ход, дальность перемещения и условие окончания выбраны для завершённой партии экспоната. Победа и лимит — игровое соглашение проекта.</p></div>
         <div><span class="status attested">attested <small>засвидетельствовано</small></span><p>Pollux IX.97–99 сообщает о сеточной игре Polis и захвате фишки окружением. <span class="status inferred">inferred <small>интерпретация</small></span> Перенос этого захвата в Polis-like модель — решение реконструкции, не доказанный факт о Cross-Lines. Свидетельства не устанавливают поле 8×8, старт, движение или правило победы. <button class="source-jump" type="button" data-source-id="P1">Pollux · P1 ↗</button></p></div>
       </aside>
       <ol class="guide-list">
@@ -500,8 +500,8 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
   <section class="screen source-screen" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
     <div class="inner">
       <header class="screen-heading">
-        <div><div class="kicker">Архив · 23 записи</div><h2>Каталог свидетельств<br>и исследовательских работ.</h2></div>
-        <p>Для каждой записи доступны локус или страницы, что говорит источник, осторожный вывод, предел утверждения, прямая ссылка и статус проверки из реестра.</p>
+        <div><div class="kicker">Источники · 23 записи</div><h2>Источники,<br>локусы и страницы</h2></div>
+        <p>В каждой записи: локус или страницы, краткое содержание, предел вывода, прямая ссылка и статус проверки.</p>
       </header>
       <div class="source-tools">
         <input id="source-search" type="search" placeholder="Автор, название, локус…" aria-label="Поиск по каталогу источников">
@@ -516,42 +516,42 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
     <div class="inner">
       <div class="experiment-top">
         <div class="experiment-intro">
-          <div class="kicker">Вычислительная лаборатория · Python v2</div>
-          <h2>Меняем дальность.<br>Сравниваем последствия.</h2>
+          <div class="kicker">Эксперимент · модель Python v2</div>
+          <h2>Результаты вычислительной модели</h2>
           <p>500 парных seed на режим, одинаковые исходные позиции и лимит 3 000 ходов. График строится из сохранённого CSV, отдельно показывает терминальные состояния и цензурированные партии.</p>
           <div class="method-strip">
-            <article><b>01 · Browser exhibit</b><h3>Партия посетителя</h3><p>Самостоятельное упражнение; отдельный PRNG и современное условие победы. Не входит в CSV.</p></article>
-            <article><b>02 · Python v2</b><h3>Сохранённый расчёт</h3><p>Случайная стратегия, парные seed; терминальная причина без исторического победителя.</p></article>
+            <article><b>01 · Партия в браузере</b><h3>Игровая версия</h3><p>Самостоятельное упражнение; отдельный PRNG и современное условие победы. Не входит в CSV.</p></article>
+            <article><b>02 · Python v2 · CSV</b><h3>Симуляция</h3><p>Случайная стратегия, парные seed; терминальная причина без исторического победителя.</p></article>
           </div>
         </div>
         <div class="chart-panel">
           <div class="chart-title">Причины окончания · 500 партий на режим</div>
-          <div class="chart-caption">Сегменты рассчитаны на лету из simulation_v2_500x2.csv.</div>
+          <div class="chart-caption">Сегменты рассчитаны по simulation_v2_500x2.csv.</div>
           <div id="chart" role="img" aria-label="Терминальные и цензурированные партии по режимам">
             <div class="chart-row" data-mode="adjacent"><span class="chart-label">Adjacent</span><div class="stack" aria-hidden="true"><span class="no-pieces"></span><span class="no-legal"></span><span class="turn-cap"></span></div><b class="chart-total">—</b></div>
             <p class="chart-details" data-mode-details="adjacent">Загрузка данных…</p>
             <div class="chart-row" data-mode="rook"><span class="chart-label">Rook</span><div class="stack" aria-hidden="true"><span class="no-pieces"></span><span class="no-legal"></span><span class="turn-cap"></span></div><b class="chart-total">—</b></div>
             <p class="chart-details" data-mode-details="rook">Загрузка данных…</p>
           </div>
-          <div class="legend"><span><i class="swatch no-pieces"></i>Завершились: нет фишек</span><span><i class="swatch no-legal"></i>Завершились: нет хода</span><span><i class="swatch turn-cap"></i>Цензурированы: turn cap</span></div>
+          <div class="legend"><span><i class="swatch no-pieces"></i>Терминал: нет фишек</span><span><i class="swatch no-legal"></i>Терминал: нет легального хода</span><span><i class="swatch turn-cap"></i>Цензурировано: лимит ходов</span></div>
           <div class="metrics">
-            <div class="metric"><b id="adjacent-terminal">—</b><span>Adjacent · терминальные, %</span></div><div class="metric"><b id="rook-terminal">—</b><span>Rook · терминальные, %</span></div>
+            <div class="metric"><b id="adjacent-terminal">—</b><span>Adjacent · достигли терминала, %</span></div><div class="metric"><b id="rook-terminal">—</b><span>Rook · достигли терминала, %</span></div>
             <div class="metric"><b id="adjacent-censored">—</b><span>Adjacent · цензурированы</span></div><div class="metric"><b id="rook-censored">—</b><span>Rook · цензурированы</span></div>
             <div class="metric"><b id="adjacent-median">—</b><span>Adjacent · медиана ходов</span></div><div class="metric"><b id="rook-median">—</b><span>Rook · медиана ходов</span></div>
-            <div class="metric"><b id="adjacent-captures">—</b><span>Adjacent · среднее взятий</span></div><div class="metric"><b id="rook-captures">—</b><span>Rook · среднее взятий</span></div>
+            <div class="metric"><b id="adjacent-captures">—</b><span>Adjacent · среднее число взятий</span></div><div class="metric"><b id="rook-captures">—</b><span>Rook · среднее число взятий</span></div>
           </div>
         </div>
       </div>
       <div class="experiment-notes">
-        <article><h3>Как читать результат</h3><p>Терминальное состояние — не историческая победа. Adjacent: 327 no_pieces, 9 no_legal_move, 164 turn_cap. Rook: 413, 17 и 70 соответственно. Остальные партии цензурированы лимитом 3 000 ходов. Разница показывает чувствительность этой конкретной модели к правилу движения.</p><a class="csv-link" href="research/simulation_v2_500x2.csv">Исходный CSV ↗</a></article>
-        <article><h3>Что эксперимент не устанавливает</h3><p>Случайный ход не моделирует людей; поле и старт условны; неизвестно историческое условие победы. Цифры не доказывают, как играли в древности, и не являются частотой исторических побед.</p></article>
+        <article><h3>Что показывают числа</h3><p>Терминальное состояние — не историческая победа. Adjacent: 327 no_pieces, 9 no_legal_move, 164 turn_cap. Rook: 413, 17 и 70 соответственно. Остальные партии цензурированы лимитом 3 000 ходов. Разница показывает чувствительность этой конкретной модели к правилу движения.</p><a class="csv-link" href="research/simulation_v2_500x2.csv">Исходный CSV ↗</a></article>
+        <article><h3>Ограничения модели</h3><p>Случайный ход не моделирует людей; поле и старт условны; неизвестно историческое условие победы. Цифры не доказывают, как играли в древности, и не являются частотой исторических побед.</p></article>
       </div>
-      <div class="team-slot"><strong>Место для самостоятельного вывода команды</strong><p>Авторский итоговый тезис не предоставлен. Участники формулируют его самостоятельно; эта экспозиция не подменяет их вывод или декларацию использования ИИ.</p></div>
-      <div class="question-line">Какое новое свидетельство могло бы различить соседний и дальний ход?</div>
+      <div class="team-slot"><strong>Вывод участников</strong><p>Авторский итоговый тезис не предоставлен. Участники формулируют его самостоятельно; эта экспозиция не подменяет их вывод или декларацию использования ИИ.</p></div>
+      <div class="question-line">Какие данные могут различить режимы Adjacent и Rook?</div>
     </div>
   </section>
 </main>
-<footer class="site-footer">OPERATION DIAGRAMMA · автономный статический микроэкспонат · данные и игра остаются локальными.</footer>
+<footer class="site-footer">OPERATION DIAGRAMMA · автономная статическая страница; данные и игра остаются локальными.</footer>
 <script src="research/site_data.js"></script>
 <script>
 (()=>{
