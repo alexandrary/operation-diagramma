@@ -20,21 +20,21 @@ class SiteDataTests(unittest.TestCase):
         self.assertEqual((adjacent["median_turns"], rook["median_turns"]), (2162, 1499.5))
         self.assertEqual((adjacent["mean_captures"], rook["mean_captures"]), (50.436, 50.906))
 
-    def test_generated_static_data_contains_registry_sources_and_metrics(self):
+    def test_generated_static_data_contains_metrics_not_source_catalog(self):
         payload = build_payload()
         javascript = render_js(payload)
         self.assertIn("window.DIAGRAMMA_SITE_DATA", javascript)
-        self.assertIn("Pollux", javascript)
         self.assertIn("simulation_v2_500x2.csv", javascript)
-        self.assertEqual(len(payload["sources"]), 23)
-        self.assertEqual(
-            set(payload["exhibit_notes"]),
-            {source["ID"] for source in payload["sources"]},
-        )
-        for note in payload["exhibit_notes"].values():
-            self.assertTrue(note["says"])
-            self.assertTrue(note["inference"])
-            self.assertTrue(note["limit"])
+        self.assertNotIn("source_registry", javascript)
+        self.assertNotIn("Pollux", javascript)
+
+    def test_research_registry_is_kept_out_of_client_data(self):
+        with (ROOT / "research/source_registry.csv").open(
+            newline="", encoding="utf-8-sig"
+        ) as file:
+            sources = list(csv.DictReader(file))
+        self.assertEqual(len(sources), 23)
+        self.assertTrue(all(source["URL"] for source in sources))
 
     def test_invalid_censoring_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

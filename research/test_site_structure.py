@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from research.build_site_data import OUTPUT_PATH, build_payload, render_js
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_TABS = ("Играть", "История", "Правила", "Источники", "Эксперимент")
+EXPECTED_TABS = ("Играть", "История", "Правила", "Эксперимент")
 
 
 class SiteMarkup(HTMLParser):
@@ -39,9 +39,6 @@ class SiteStructureTests(unittest.TestCase):
         cls.markup = SiteMarkup()
         cls.markup.feed(cls.html)
         cls.payload = build_payload()
-        cls.dynamic_source_ids = {
-            f"source-{source['ID']}" for source in cls.payload["sources"]
-        }
 
     def test_internal_links_and_local_assets_resolve(self):
         for target in self.markup.targets:
@@ -51,22 +48,30 @@ class SiteStructureTests(unittest.TestCase):
             if parsed.path:
                 self.assertTrue((ROOT / parsed.path).is_file(), target)
             if parsed.fragment and parsed.path in {"", "index.html"}:
-                self.assertIn(parsed.fragment, self.markup.ids | self.dynamic_source_ids, target)
+                self.assertIn(parsed.fragment, self.markup.ids, target)
 
-    def test_five_accessible_tabs_switch_independent_panels(self):
-        self.assertEqual(len(self.markup.tabs), 5)
+    def test_four_accessible_tabs_switch_independent_panels(self):
+        self.assertEqual(len(self.markup.tabs), 4)
         self.assertEqual(
             tuple("".join(self._tab_text(tab["id"])) for tab in self.markup.tabs),
             EXPECTED_TABS,
         )
-        self.assertEqual(len(self.markup.panels), 5)
+        self.assertEqual(len(self.markup.panels), 4)
         self.assertEqual(self.markup.tabs[0]["aria-selected"], "true")
         self.assertEqual(self.markup.tabs[0]["tabindex"], "0")
         self.assertIn("activate(name,focus=false)", self.html)
         self.assertIn("ArrowRight", self.html)
         self.assertIn("ArrowLeft", self.html)
-        for name in ("play", "history", "rules", "sources", "experiment"):
+        for name in ("play", "history", "rules", "experiment"):
             self.assertIn(f'id="panel-{name}"', self.html)
+
+    def test_removed_source_tab_has_no_orphaned_in_page_links(self):
+        self.assertNotIn("tab-sources", self.html)
+        self.assertNotIn("panel-sources", self.html)
+        self.assertNotIn("data-source-id", self.html)
+        self.assertNotIn("source-list", self.html)
+        self.assertIn("Pollux, Onomasticon IX.97–99 · P1", self.html)
+        self.assertIn('<span class="source-citation">', self.html)
 
     def _tab_text(self, tab_id):
         start = self.html.index(f'id="{tab_id}"')
@@ -124,18 +129,7 @@ class SiteStructureTests(unittest.TestCase):
         self.assertIn("засвидетельствовано", self.html)
         self.assertIn("научная гипотеза", self.html)
         self.assertIn("игровое соглашение", self.html)
-        self.assertIn("data-source-id=\"P1\"", self.html)
-        self.assertIn("data-source-id=\"S1\"", self.html)
-
-    def test_sources_are_rendered_from_registry_with_claim_limits(self):
-        self.assertIn("source.Status", self.html)
-        self.assertIn("source.URL", self.html)
-        self.assertIn("note.says", self.html)
-        self.assertIn("note.inference", self.html)
-        self.assertIn("note.limit", self.html)
-        self.assertIn("source-search", self.html)
-        self.assertIn("source-kind", self.html)
-        self.assertEqual(len(self.payload["sources"]), 23)
+        self.assertEqual(set(self.payload), {"csv", "paired_seed_count", "turn_cap", "results"})
 
     def test_experiment_panel_distinguishes_csv_from_playable_game(self):
         for identifier in ("chart", "adjacent-terminal", "rook-terminal", "adjacent-censored", "rook-censored"):

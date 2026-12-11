@@ -178,27 +178,11 @@ def build_payload(csv_path=CSV_PATH, sources_path=SOURCES_PATH):
     missing_notes = set(source_ids) - EXHIBIT_NOTES.keys()
     if missing_notes:
         raise ValueError(f"Missing exhibit notes for sources: {', '.join(sorted(missing_notes))}")
-    source_fields = (
-        "ID",
-        "Class",
-        "Author / ancient source",
-        "Title / locus",
-        "Publication details",
-        "Relevant pages / passage",
-        "What to verify",
-        "URL",
-        "Status",
-    )
     return {
         "csv": "research/simulation_v2_500x2.csv",
         "paired_seed_count": len(seeds_by_mode[MODES[0]]),
         "turn_cap": 3000,
         "results": results,
-        "exhibit_notes": EXHIBIT_NOTES,
-        "sources": [
-            {field: source.get(field, "") for field in source_fields}
-            for source in sources
-        ],
     }
 
 

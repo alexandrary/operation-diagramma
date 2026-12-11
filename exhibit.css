@@ -184,8 +184,9 @@ h1 span { display: block; margin: 5px 0 0; color: #c7c1b6; font-style: italic; }
 .timeline-date { color: #d3b39a; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .timeline-item h3 { margin: 11px 0 8px; color: var(--white); font-size: 21px; line-height: 1.12; }
 .timeline-item p { margin: 0 0 10px; color: #d0cdc5; font-size: 12px; line-height: 1.55; }
-.source-jump { padding: 0; border: 0; background: transparent; color: var(--accent); font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.timeline .source-jump { color: #d3b39a; }
+.source-citation { display: inline-block; margin-top: 5px; color: #765a42; font-size: 13px; font-weight: 650; }
+.timeline .source-citation { color: #d3b39a; }
+.preview-source .source-citation { color: #e1bc8a; }
 .history-close { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: baseline; margin-top: 25px; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .history-close strong { color: var(--accent); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .history-close p { max-width: 900px; margin: 0; color: #4a4944; font-size: 13px; }
@@ -232,33 +233,6 @@ h1 span { display: block; margin: 5px 0 0; color: #c7c1b6; font-style: italic; }
 .capture-cell small { font-size: 8px; line-height: 1.1; }
 .capture-arrow { color: var(--accent); font-size: 12px; line-height: 1.45; }
 .guide-tail { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); color: #5f5c55; font-size: 12px; }
-.source-screen { background: #22231f; color: var(--white); }
-.source-screen .screen-heading h2 { color: var(--white); }
-.source-screen .screen-heading p { color: #d0cdc5; }
-.source-screen .kicker { color: #d3b39a; }
-.source-tools { display: flex; align-items: center; gap: 18px; margin: 22px 0 0; padding: 12px 0; border-top: 1px solid #56564f; border-bottom: 1px solid #56564f; }
-.source-tools input, .source-tools select { min-height: 42px; padding: 8px 0; border: 0; border-bottom: 1px solid #77756e; border-radius: 0; background: transparent; color: var(--white); font-size: 13px; }
-.source-tools input { flex: 1; min-width: 120px; }
-.source-tools input::placeholder { color: #b8b4ac; }
-.source-tools select { max-width: 230px; }
-.source-tools select option { background: #22231f; color: var(--white); }
-.source-count { color: #c1bdb4; }
-.source-list { border-top: 1px solid #56564f; }
-.source-item { border-bottom: 1px solid #56564f; }
-.source-item[hidden] { display: none; }
-.source-item summary { display: grid; grid-template-columns: 54px minmax(0, 1fr) minmax(110px, .4fr) 22px; gap: 14px; align-items: center; padding: 17px 1px; cursor: pointer; list-style: none; }
-.source-item summary::-webkit-details-marker { display: none; }
-.source-item summary::after { content: "+"; color: #d3b39a; font: 400 21px/1 Arial, sans-serif; text-align: center; }
-.source-item[open] summary::after { content: "−"; }
-.source-id { color: #d3b39a; font-size: 11px; font-weight: 700; letter-spacing: .1em; }
-.source-title { color: var(--white); font: 400 19px/1.22 Georgia, serif; }
-.source-status { color: #c1bdb4; font-size: 11px; text-align: right; }
-.source-body { max-width: 900px; padding: 0 40px 20px 68px; color: #d0cdc5; font-size: 13px; line-height: 1.6; }
-.source-reading { margin: 8px 0 14px; padding-left: 15px; border-left: 2px solid #b48567; }
-.source-reading p, .source-body p { margin: 7px 0; }
-.source-reading strong { color: #e1c4ae; }
-.source-body a { display: inline-block; margin-top: 8px; color: #e1c4ae; overflow-wrap: anywhere; }
-.no-data { color: #c1bdb4; font-size: 13px; }
 .experiment-screen { background: #f0eee7; }
 .experiment-top { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .experiment-intro h2 { margin: 9px 0 15px; color: var(--ink); font-size: clamp(38px, 4.6vw, 60px); line-height: 1; letter-spacing: -.035em; }
@@ -318,7 +292,7 @@ h1 span { display: block; margin: 5px 0 0; color: #c7c1b6; font-style: italic; }
   .wordmark { font-size: 10px; }
   .wordmark i { width: 22px; height: 22px; }
   .inventory { font-size: 8px; }
-  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; margin: 0 -2px; }
+  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0 -2px; }
   .tab { min-height: 38px; padding: 0 2px; font-size: 10px; }
   .screen { min-height: calc(100vh - 94px); padding: 28px 17px 40px; }
   .play-screen { min-height: calc(100vh - 94px); padding: 20px 14px 24px; }
@@ -361,12 +335,6 @@ h1 span { display: block; margin: 5px 0 0; color: #c7c1b6; font-style: italic; }
   .capture-example { grid-template-columns: 1fr; gap: 9px; }
   .capture-example figcaption { grid-column: 1; }
   .capture-row { grid-template-columns: repeat(4, minmax(48px, 62px)); }
-  .source-tools { align-items: stretch; flex-direction: column; gap: 8px; }
-  .source-tools select { max-width: none; }
-  .source-item summary { grid-template-columns: 38px minmax(0, 1fr) 19px; gap: 8px; padding: 13px 0; }
-  .source-title { font-size: 16px; }
-  .source-status { grid-column: 2; grid-row: 2; text-align: left; font-size: 10px; }
-  .source-body { padding: 0 24px 16px 46px; font-size: 12px; }
   .experiment-top { grid-template-columns: 1fr; gap: 20px; }
   .experiment-intro h2 { font-size: clamp(36px, 9vw, 47px); }
   .method-strip { margin-top: 17px; }
@@ -407,7 +375,7 @@ html, body {
 
 h1, .screen-heading h2, .history-thesis, .name-item strong,
 .timeline-item h3, .rules-note h3, .guide-step h3,
-.source-title, .experiment-intro h2, .chart-title,
+.experiment-intro h2, .chart-title,
 .method-strip h3, .metric b, .experiment-notes h3, .question-line {
   font-family: var(--font-display);
   font-weight: 400;
@@ -418,7 +386,7 @@ h1, .screen-heading h2, .history-thesis, .name-item strong,
 .eyebrow, .kicker, .object-number, .timeline-date,
 .history-close strong, .method-strip b, .team-slot strong,
 .game-bar, .preview-label, .capture-example figcaption,
-.movement-example figcaption, .status, .status small, .source-status {
+.movement-example figcaption, .status, .status small {
   text-transform: none;
   letter-spacing: .02em;
 }
@@ -454,7 +422,7 @@ h1 {
   line-height: 1.55;
 }
 .timeline-date, .history-close strong, .method-strip b,
-.team-slot strong, .source-jump, .status, .status small {
+.team-slot strong, .status, .status small {
   font-size: 12px;
 }
 .timeline-item h3, .guide-step h3 { font-size: 22px; line-height: 1.25; }
@@ -465,10 +433,6 @@ h1 {
 .capture-cell { font-size: 11px; }
 .capture-cell small { font-size: 11px; }
 .capture-arrow, .guide-tail { font-size: 13px; }
-.source-tools input, .source-tools select { font-size: 14px; }
-.source-id { font-size: 12px; letter-spacing: .03em; }
-.source-title { font-size: 20px; line-height: 1.3; }
-.source-status, .source-body, .no-data { font-size: 13px; line-height: 1.6; }
 .method-strip h3, .experiment-notes h3 { font-size: 21px; }
 .chart-title { font-size: 26px; }
 .chart-caption, .chart-details, .legend, .chart-label, .chart-total { font-size: 13px; }
@@ -493,8 +457,6 @@ h1 {
   .history-thesis { font-size: 20px; }
   .name-item strong { font-size: 18px; }
   .timeline-item h3, .guide-step h3 { font-size: 20px; }
-  .source-title { font-size: 18px; }
-  .source-status, .source-body { font-size: 12px; }
   .method-strip h3 { font-size: 18px; }
   .chart-title { font-size: 22px; }
   .metric b { font-size: 21px; }
@@ -572,19 +534,6 @@ h1 {
   color: #d0cdc5;
   font-size: 15px;
 }
-.preview-source-link {
-  justify-self: start;
-  padding: 0 0 2px;
-  border: 0;
-  border-bottom: 1px solid #b48567;
-  background: transparent;
-  color: #e1c4ae;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  text-align: left;
-  cursor: pointer;
-}
 
 @font-face {
   font-family: "DIAGRAMMA Display";
@@ -605,7 +554,7 @@ html, body { font-family: var(--font-body); }
 .wordmark i { font-family: var(--font-display); }
 h1, .screen-heading h2, .history-thesis, .name-item strong,
 .timeline-item h3, .rules-note h3, .guide-step h3,
-.source-title, .experiment-intro h2, .chart-title,
+.experiment-intro h2, .chart-title,
 .method-strip h3, .metric b, .experiment-notes h3, .question-line {
   font-family: var(--font-display);
 }
@@ -697,18 +646,6 @@ h1, .screen-heading h2, .history-thesis, .name-item strong,
   color: #c6c2b8;
   font-size: 14px;
 }
-.preview-source-link {
-  justify-self: start;
-  padding: 0 0 2px;
-  border: 0;
-  border-bottom: 1px solid #bd8c55;
-  background: transparent;
-  color: #e1bc8a;
-  font-family: var(--font-body);
-  font-size: 14px;
-  text-align: left;
-  cursor: pointer;
-}
 .history-screen { background: #e9e5db; }
 .timeline {
   border-left: 3px solid var(--accent);
@@ -717,7 +654,6 @@ h1, .screen-heading h2, .history-thesis, .name-item strong,
 .timeline-date { font-family: var(--font-body); }
 .rules-screen { background: #f0ede5; }
 .rules-note { border-top-color: var(--accent); }
-.source-screen { background: #1d1e1b; }
 .experiment-screen { background: #e4e0d6; }
 .chart-panel { background: #20211e; }
 .turn-cap, .swatch.turn-cap { background: #bd8c55; }

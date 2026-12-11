@@ -17,7 +17,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,if
 .skip{position:absolute;left:12px;top:-60px;z-index:20;padding:8px 12px;background:var(--white)}.skip:focus{top:12px}
 .masthead{position:sticky;top:0;z-index:10;min-height:74px;padding:10px clamp(14px,3vw,42px);display:grid;grid-template-columns:minmax(160px,.7fr) minmax(0,2fr) minmax(90px,.45fr);align-items:center;gap:20px;background:#101b25f5;color:#f5f2ea;border-bottom:1px solid #ffffff25;backdrop-filter:blur(12px)}
 .wordmark{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:850;letter-spacing:.18em;text-decoration:none;white-space:nowrap}.wordmark i{display:grid;place-items:center;width:25px;height:25px;border:1px solid var(--copper);color:var(--gold);font:normal 11px Georgia,serif}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:4px;background:#ffffff0b;border:1px solid #ffffff19}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:#ffffff0b;border:1px solid #ffffff19}
 .tab{min-height:38px;border:0;background:transparent;color:#c3ceca;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.02em;transition:background .15s,color .15s}
 .tab:hover{color:white;background:#ffffff12}.tab[aria-selected="true"]{color:var(--night);background:var(--gold)}
 .inventory{text-align:right;color:#9eb0aa;font-size:9px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
@@ -37,22 +37,19 @@ h1{max-width:500px;margin:17px 0 15px;font:500 clamp(36px,4.2vw,58px)/.98 Georgi
 .screen-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.7fr);gap:28px;align-items:end;margin:0 auto 30px;max-width:1220px}.screen-heading h2{margin:9px 0 0;font:500 clamp(35px,4vw,55px)/1.02 Georgia,serif;letter-spacing:-.035em}.screen-heading p{margin:0 0 2px;color:#53656a;font-size:14px}
 .history-screen{background:#e5e3d9}.history-lead{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;margin:24px 0 36px;padding:22px 0;border-top:1px solid #adb4ae;border-bottom:1px solid #adb4ae}.history-lead p{margin:0;color:#344a50}.history-thesis{padding-left:22px;border-left:3px solid var(--copper);font:500 21px/1.28 Georgia,serif}
 .name-band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #9fa9a4;border-bottom:1px solid #9fa9a4}.name-item{min-height:112px;padding:14px 14px 13px 0}.name-item+.name-item{padding-left:14px;border-left:1px solid #bdc3bc}.name-item strong{display:block;font:500 18px/1.1 Georgia,serif}.name-item span{display:block;margin-top:8px;color:#627377;font-size:11px;line-height:1.4}
-.timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:40px 0 0;padding-top:18px;border-top:2px solid #6f8883}.timeline-item{position:relative;padding:13px 18px 0 0}.timeline-item:before{content:"";position:absolute;top:-25px;left:0;width:11px;height:11px;border:3px solid #e5e3d9;border-radius:50%;background:var(--copper);box-shadow:0 0 0 1px var(--copper)}.timeline-date{color:var(--sea);font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.timeline-item h3{margin:8px 0 7px;font:500 19px/1.12 Georgia,serif}.timeline-item p{margin:0 0 8px;color:#58696d;font-size:12px}.source-jump{padding:0;border:0;background:none;color:#286665;text-decoration:underline;text-underline-offset:3px;font-size:10px;font-weight:750;cursor:pointer}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:40px 0 0;padding-top:18px;border-top:2px solid #6f8883}.timeline-item{position:relative;padding:13px 18px 0 0}.timeline-item:before{content:"";position:absolute;top:-25px;left:0;width:11px;height:11px;border:3px solid #e5e3d9;border-radius:50%;background:var(--copper);box-shadow:0 0 0 1px var(--copper)}.timeline-date{color:var(--sea);font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}.timeline-item h3{margin:8px 0 7px;font:500 19px/1.12 Georgia,serif}.timeline-item p{margin:0 0 8px;color:#58696d;font-size:12px}
 .history-close{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:28px;padding:16px 0;border-top:1px solid #9fa9a4}.history-close strong{color:#a14d36;font-size:10px;letter-spacing:.1em;text-transform:uppercase}.history-close p{max-width:760px;margin:0;font-size:13px}
 .rules-screen{background:#f4f2eb}.rule-split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px;border-top:1px solid #9aa8a2;border-bottom:1px solid #9aa8a2}.rule-side{padding:21px clamp(16px,2.4vw,32px) 28px 0}.rule-side+.rule-side{padding-left:clamp(16px,2.4vw,32px);border-left:1px solid #b5bdb6}.rule-side h3{margin:13px 0 6px;font:500 28px Georgia,serif}.rule-side>p{margin:0 0 14px;color:#647477;font-size:12px}
-.rule-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:13px;padding:12px 0;border-top:1px solid #d0d2ca}.rule-row strong{font:500 15px/1.2 Georgia,serif}.rule-row p{margin:0;color:#52666a;font-size:12px}.rule-row .source-jump{display:block;margin-top:5px}
+.rule-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:13px;padding:12px 0;border-top:1px solid #d0d2ca}.rule-row strong{font:500 15px/1.2 Georgia,serif}.rule-row p{margin:0;color:#52666a;font-size:12px}
 .status{display:inline-flex;align-items:center;width:max-content;padding:4px 7px;color:#13232a;font-size:9px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}.status small{margin-left:4px;font-size:9px;font-weight:650;letter-spacing:0;text-transform:none}.status.attested{background:var(--attested)}.status.inferred{background:var(--inferred)}.status.hypothesis{background:var(--hypothesis)}.status.experimental{background:var(--experimental)}
-.source-screen{background:#142630;color:#f2f0e9}.source-screen .screen-heading p{color:#bdcbc6}.source-tools{display:flex;gap:10px;align-items:center;margin:24px 0 0;padding:12px 0;border-top:1px solid #52666a;border-bottom:1px solid #52666a}.source-tools input,.source-tools select{min-height:37px;padding:7px 10px;border:1px solid #53696d;background:#1a3039;color:#f4f1e8}.source-tools input{flex:1;min-width:120px}.source-tools select{max-width:190px}
-.source-list{border-top:1px solid #53666a}.source-item{border-bottom:1px solid #53666a}.source-item[hidden]{display:none}.source-item summary{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(100px,.44fr) 22px;gap:12px;align-items:center;padding:13px 2px;cursor:pointer;list-style:none}.source-item summary::-webkit-details-marker{display:none}.source-item summary:after{content:"＋";color:var(--gold);font-size:16px}.source-item[open] summary:after{content:"−"}.source-id{color:var(--gold);font-size:10px;font-weight:850;letter-spacing:.1em}.source-title{font:500 17px/1.2 Georgia,serif}.source-status{color:#aebdb8;font-size:10px;text-align:right}.source-body{max-width:900px;padding:0 36px 17px 62px;color:#c2ceca;font-size:12px}.source-reading{margin:8px 0 12px;padding-left:13px;border-left:2px solid var(--copper)}.source-reading p,.source-body p{margin:7px 0}.source-reading strong{color:#e8bc83}.source-body a{display:inline-block;margin-top:6px;color:#edbd82;overflow-wrap:anywhere}
 .experiment-screen{background:#dedfd6}.experiment-top{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:30px;align-items:start}.experiment-intro{padding:2px 0}.experiment-intro h2{margin:8px 0 13px;font:500 clamp(35px,4vw,54px)/1.04 Georgia,serif;letter-spacing:-.035em}.experiment-intro p{max-width:460px;color:#53666a;font-size:14px}.method-strip{display:grid;grid-template-columns:1fr 1fr;margin-top:24px;border-top:1px solid #9da9a2;border-bottom:1px solid #9da9a2}.method-strip article{padding:12px 12px 13px 0}.method-strip article+article{padding-left:14px;border-left:1px solid #b4bcb5}.method-strip b{display:block;color:#a4543a;font-size:9px;letter-spacing:.1em;text-transform:uppercase}.method-strip h3{margin:6px 0;font:500 17px Georgia,serif}.method-strip p{margin:0;color:#5e7072;font-size:11px}
 .chart-panel{padding:20px;background:#f7f6f0;border-left:4px solid var(--sea);box-shadow:0 12px 30px #172a3312}.chart-title{font:500 21px Georgia,serif}.chart-caption{color:#66777a;font-size:10px}.chart-row{display:grid;grid-template-columns:74px minmax(80px,1fr) 52px;gap:9px;align-items:center;margin:18px 0}.chart-label{font-size:11px;font-weight:850}.stack{display:flex;height:24px;background:#cfd4ce;overflow:hidden}.stack span{height:100%;min-width:0}.no-pieces{background:#276b68}.no-legal{background:#8aa79b}.turn-cap{background:var(--copper)}.chart-total{text-align:right;font-size:11px}.chart-details{margin:-12px 0 14px 83px;color:#66777a;font-size:10px}.legend{display:flex;flex-wrap:wrap;gap:8px 15px;padding-top:10px;border-top:1px solid #d1d2ca;color:#53666a;font-size:10px}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:9px;height:9px}.swatch.no-pieces{background:#276b68}.swatch.no-legal{background:#8aa79b}.swatch.turn-cap{background:var(--copper)}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:16px;background:#c8ccc4}.metric{padding:9px 8px;background:#eeeee7}.metric b{display:block;font:500 20px Georgia,serif}.metric span{display:block;margin-top:3px;color:#657579;font-size:9px;line-height:1.25}
 .experiment-notes{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;padding-top:16px;border-top:1px solid #aeb6ae}.experiment-notes h3{margin:0 0 5px;font:500 19px Georgia,serif}.experiment-notes p{margin:0;color:#56696d;font-size:12px}.csv-link{display:inline-block;margin-top:9px;color:#276b68;font-size:11px;font-weight:800;text-underline-offset:3px}
 .team-slot{margin-top:24px;padding:14px 0;border-top:2px dashed #aa977e;border-bottom:2px dashed #aa977e}.team-slot strong{color:#9a533a;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.team-slot p{max-width:780px;margin:7px 0 0;color:#58696c;font-size:12px}.question-line{margin-top:22px;padding:17px 0;border-top:1px solid #9ea9a3;font:500 clamp(20px,2.5vw,28px)/1.2 Georgia,serif}
-.no-data{color:#aebdb8;font-size:12px}
 @media(max-width:900px){.masthead{grid-template-columns:1fr auto;gap:9px}.tabs{grid-row:2;grid-column:1/-1}.inventory{grid-column:2;grid-row:1}.play-layout{grid-template-columns:minmax(200px,.7fr) minmax(0,1.3fr);gap:20px}.game-window iframe{height:700px}.screen-heading{grid-template-columns:1fr;gap:10px}.history-lead{gap:20px}.name-band{grid-template-columns:repeat(3,minmax(0,1fr))}.name-item:nth-child(4){border-left:0;padding-left:0}.timeline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.timeline-item:nth-child(3):before,.timeline-item:nth-child(4):before{top:-25px}.experiment-top{grid-template-columns:1fr}.experiment-intro{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.experiment-intro .kicker,.experiment-intro h2{grid-column:1/-1}.experiment-intro p{margin:0}.method-strip{margin-top:0}}
 @media(min-width:901px) and (max-width:1100px){.masthead{grid-template-columns:1fr auto;gap:8px}.tabs{grid-row:2;grid-column:1/-1}.inventory{grid-column:2;grid-row:1}.play-screen{min-height:calc(100vh - 108px)}}
-@media(max-width:620px){.masthead{position:sticky;grid-template-columns:1fr auto;min-height:0;padding:9px 12px;gap:7px}.wordmark{font-size:10px;letter-spacing:.13em}.wordmark i{width:22px;height:22px}.inventory{font-size:8px}.tabs{gap:2px;padding:3px}.tab{min-height:35px;font-size:10px;letter-spacing:0}.screen{padding:24px 16px 34px}.play-screen{padding:21px 12px 24px}.play-layout{grid-template-columns:1fr;gap:15px}.play-copy{padding:0}.object-number{font-size:9px}.play-copy h1{max-width:none;margin:11px 0 8px;font-size:37px}.play-copy h1 span{display:inline;margin-left:5px}.play-copy p{font-size:12px}.play-start{margin:12px 0 0}.jump{min-height:34px;padding:7px 10px;font-size:10px}.play-caption{display:none}.game-window{margin:0 -1px}.game-bar{padding:7px 9px;font-size:8px}.game-window iframe{height:700px}.game-foot{font-size:9px}.screen-heading{margin-bottom:20px}.screen-heading h2{font-size:37px}.screen-heading p{font-size:12px}.history-lead{grid-template-columns:1fr;gap:13px;margin:18px 0 24px;padding:16px 0}.history-thesis{font-size:18px}.name-band{grid-template-columns:1fr 1fr}.name-item{min-height:90px;padding:12px 9px 10px 0}.name-item+.name-item{padding-left:9px}.name-item:nth-child(odd){border-left:0;padding-left:0}.name-item:nth-child(even){border-left:1px solid #bdc3bc}.name-item strong{font-size:16px}.name-item span{font-size:10px}.timeline{grid-template-columns:1fr;gap:14px;margin-top:27px;padding-top:6px;border-top:0;border-left:2px solid #6f8883}.timeline-item{padding:0 0 0 16px}.timeline-item:before,.timeline-item:nth-child(3):before,.timeline-item:nth-child(4):before{top:0;left:-7px}.timeline-item h3{margin:4px 0;font-size:17px}.timeline-item p{font-size:11px}.history-close{grid-template-columns:1fr;gap:5px}.rule-split{grid-template-columns:1fr;margin-top:20px}.rule-side{padding:16px 0 22px}.rule-side+.rule-side{padding:18px 0 20px;border-left:0;border-top:1px solid #b5bdb6}.rule-side h3{font-size:24px}.rule-row{grid-template-columns:78px minmax(0,1fr);gap:9px}.rule-row p{font-size:11px}.source-tools{align-items:stretch;flex-direction:column}.source-tools select{max-width:none}.source-item summary{grid-template-columns:35px minmax(0,1fr) 18px;gap:8px;padding:11px 0}.source-title{font-size:14px}.source-status{grid-column:2;text-align:left;font-size:9px}.source-body{padding:0 24px 15px 43px;font-size:11px}.experiment-intro{display:block}.experiment-intro h2{font-size:37px}.experiment-intro p{font-size:12px}.method-strip h3{font-size:15px}.method-strip p{font-size:10px}.chart-panel{padding:13px}.chart-title{font-size:18px}.chart-row{grid-template-columns:61px minmax(60px,1fr) 45px;gap:6px}.chart-details{margin-left:67px}.metrics{grid-template-columns:repeat(2,1fr)}.metric b{font-size:18px}.experiment-notes{grid-template-columns:1fr;gap:13px}.question-line{font-size:22px}}
+@media(max-width:620px){.masthead{position:sticky;grid-template-columns:1fr auto;min-height:0;padding:9px 12px;gap:7px}.wordmark{font-size:10px;letter-spacing:.13em}.wordmark i{width:22px;height:22px}.inventory{font-size:8px}.tabs{gap:2px;padding:3px}.tab{min-height:35px;font-size:10px;letter-spacing:0}.screen{padding:24px 16px 34px}.play-screen{padding:21px 12px 24px}.play-layout{grid-template-columns:1fr;gap:15px}.play-copy{padding:0}.object-number{font-size:9px}.play-copy h1{max-width:none;margin:11px 0 8px;font-size:37px}.play-copy h1 span{display:inline;margin-left:5px}.play-copy p{font-size:12px}.play-start{margin:12px 0 0}.jump{min-height:34px;padding:7px 10px;font-size:10px}.play-caption{display:none}.game-window{margin:0 -1px}.game-bar{padding:7px 9px;font-size:8px}.game-window iframe{height:700px}.game-foot{font-size:9px}.screen-heading{margin-bottom:20px}.screen-heading h2{font-size:37px}.screen-heading p{font-size:12px}.history-lead{grid-template-columns:1fr;gap:13px;margin:18px 0 24px;padding:16px 0}.history-thesis{font-size:18px}.name-band{grid-template-columns:1fr 1fr}.name-item{min-height:90px;padding:12px 9px 10px 0}.name-item+.name-item{padding-left:9px}.name-item:nth-child(odd){border-left:0;padding-left:0}.name-item:nth-child(even){border-left:1px solid #bdc3bc}.name-item strong{font-size:16px}.name-item span{font-size:10px}.timeline{grid-template-columns:1fr;gap:14px;margin-top:27px;padding-top:6px;border-top:0;border-left:2px solid #6f8883}.timeline-item{padding:0 0 0 16px}.timeline-item:before,.timeline-item:nth-child(3):before,.timeline-item:nth-child(4):before{top:0;left:-7px}.timeline-item h3{margin:4px 0;font-size:17px}.timeline-item p{font-size:11px}.history-close{grid-template-columns:1fr;gap:5px}.rule-split{grid-template-columns:1fr;margin-top:20px}.rule-side{padding:16px 0 22px}.rule-side+.rule-side{padding:18px 0 20px;border-left:0;border-top:1px solid #b5bdb6}.rule-side h3{font-size:24px}.rule-row{grid-template-columns:78px minmax(0,1fr);gap:9px}.rule-row p{font-size:11px}.experiment-intro{display:block}.experiment-intro h2{font-size:37px}.experiment-intro p{font-size:12px}.method-strip h3{font-size:15px}.method-strip p{font-size:10px}.chart-panel{padding:13px}.chart-title{font-size:18px}.chart-row{grid-template-columns:61px minmax(60px,1fr) 45px;gap:6px}.chart-details{margin-left:67px}.metrics{grid-template-columns:repeat(2,1fr)}.metric b{font-size:18px}.experiment-notes{grid-template-columns:1fr;gap:13px}.question-line{font-size:22px}}
 /* Restrained exhibition palette and editorial layout. */
 :root{
   --night:#242320;--night2:#34312d;--ink:#252421;--paper:#eceae2;--white:#f7f5ef;
@@ -182,7 +179,6 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
 .timeline-date{color:#6a665f;font-size:9px}
 .timeline-item h3{font-size:18px}
 .timeline-item p{color:#625f59;font-size:11px}
-.source-jump{color:var(--copper);font-size:10px}
 .history-close{margin-top:24px;padding:13px 0;border-color:var(--line)}
 .history-close strong{color:var(--copper);font-size:9px}
 .history-close p{font-size:12px}
@@ -221,30 +217,6 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
 }
 .status small{font-size:9px;color:#77736d}
 .status.attested,.status.inferred,.status.hypothesis,.status.experimental{background:transparent}
-.source-screen{background:#242320;color:#f2f0e9}
-.source-screen .screen-heading p{color:#c1beb6}
-.source-screen .kicker{color:#c2b9ae}
-.source-screen .screen-heading h2{color:#f2f0e9}
-.source-tools{margin-top:20px;padding:9px 0;border-color:#5a5751}
-.source-tools input,.source-tools select{
-  min-height:36px;padding:7px 5px;border:0;border-bottom:1px solid #77736d;
-  border-radius:0;background:transparent;color:#f2f0e9;font-size:12px
-}
-.source-tools input::placeholder{color:#aaa69e}
-.source-tools select{max-width:190px}
-.source-tools select option{background:#242320;color:#f2f0e9}
-.source-list{border-color:#5a5751}
-.source-item{border-color:#5a5751}
-.source-item summary{grid-template-columns:42px minmax(0,1fr) minmax(100px,.42fr) 18px;padding:12px 0}
-.source-item summary:after{color:#c1beb6;font-size:14px}
-.source-id{color:#c8b7aa;font-size:9px}
-.source-title{font-size:16px}
-.source-status{color:#aaa69e;font-size:9px}
-.source-body{padding-bottom:15px;color:#d0cdc5;font-size:11px}
-.source-reading{border-color:#9b7568}
-.source-reading strong{color:#e0c3b4}
-.source-body a{color:#e0c3b4}
-.no-data{color:#b4b0a7}
 .experiment-top{gap:38px}
 .experiment-intro h2{font-size:clamp(34px,3.7vw,46px)}
 .experiment-intro p{color:#5e5b55;font-size:13px}
@@ -294,7 +266,7 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
 }
 @media(max-width:700px){
   .masthead{grid-template-columns:1fr auto;gap:6px 12px}
-  .tabs{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .tabs{grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
   .inventory{grid-column:2;grid-row:1}
   .tab{min-height:34px;padding:0 1px;font-size:10px}
 }
@@ -351,12 +323,6 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
   .capture-example figcaption{grid-column:1}
   .capture-row{grid-template-columns:repeat(4,minmax(45px,58px))}
   .capture-arrow{padding-left:0}
-  .source-tools{align-items:stretch;flex-direction:column}
-  .source-tools select{max-width:none}
-  .source-item summary{grid-template-columns:32px minmax(0,1fr) 17px;gap:8px;padding:10px 0}
-  .source-title{font-size:14px}
-  .source-status{grid-column:2;text-align:left;font-size:9px}
-  .source-body{padding:0 22px 14px 40px;font-size:10px}
   .experiment-intro{display:block}
   .experiment-intro h2{font-size:34px}
   .experiment-intro p{font-size:12px}
@@ -381,7 +347,6 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
     <button class="tab" id="tab-play" type="button" role="tab" aria-controls="panel-play" aria-selected="true" tabindex="0" data-tab="play">Играть</button>
     <button class="tab" id="tab-history" type="button" role="tab" aria-controls="panel-history" aria-selected="false" tabindex="-1" data-tab="history">История</button>
     <button class="tab" id="tab-rules" type="button" role="tab" aria-controls="panel-rules" aria-selected="false" tabindex="-1" data-tab="rules">Правила</button>
-    <button class="tab" id="tab-sources" type="button" role="tab" aria-controls="panel-sources" aria-selected="false" tabindex="-1" data-tab="sources">Источники</button>
     <button class="tab" id="tab-experiment" type="button" role="tab" aria-controls="panel-experiment" aria-selected="false" tabindex="-1" data-tab="experiment">Эксперимент</button>
   </nav>
   <div class="inventory">Модель 01<br>игра на сетке</div>
@@ -407,7 +372,7 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
           <p><strong>Ход модели:</strong> белые C4→D4; чёрная E4 снимается при белой F4.</p>
           <div class="preview-source">
             <span>Pollux: описание Polis; перенос захвата в модель — интерпретация.</span>
-            <button class="preview-source-link" type="button" data-source-id="P1">Pollux, Onomasticon IX.97–99 · P1 ↗</button>
+            <span class="source-citation">Pollux, Onomasticon IX.97–99 · P1</span>
           </div>
         </div>
         <div class="game-bar"><span>Партия · экспериментальные условия</span><button class="game-exit" id="exit-game" type="button">Выйти из партии</button></div>
@@ -425,7 +390,7 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
       </header>
       <div class="history-lead">
         <p>В этом проекте <em>diagrammismos</em> — рабочее название исследовательского объекта. Упоминание слова ещё не устанавливает, к какой именно доске и набору правил оно относилось. Сведения о сеточной игре <em>Polis</em> рассматриваются отдельно.</p>
-        <div class="history-thesis"><span class="status hypothesis">hypothesis <small>научная гипотеза</small></span><br>Идентификация спорна: Max Nelson предлагает одну научную интерпретацию связей названий, но она не является консенсусом.<br><button class="source-jump" type="button" data-source-id="S1">Nelson, 2020 · S1 ↗</button></div>
+        <div class="history-thesis"><span class="status hypothesis">hypothesis <small>научная гипотеза</small></span><br>Идентификация спорна: Max Nelson предлагает одну научную интерпретацию связей названий, но она не является консенсусом.<br><span class="source-citation">Nelson, 2020 · S1</span></div>
       </div>
       <div class="name-band" aria-label="Различаемые названия и термины">
         <div class="name-item"><strong>diagrammismos</strong><span>Термин в античной лексикографии; значение и референт не дают полной инструкции.</span></div>
@@ -435,10 +400,10 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
         <div class="name-item"><strong>Naumachia</strong><span>Связь с Ship-Battle обсуждается отдельно от Polis-like сеточной модели.</span></div>
       </div>
       <div class="timeline" aria-label="Шкала передачи свидетельств и научных реконструкций">
-        <article class="timeline-item"><div class="timeline-date">IV век до н. э. · фрагмент</div><h3>Philemon fr. 175</h3><p>Фрагмент известен через более позднюю передачу. Реестр ставит вопрос: называет ли он игру или использует общий глагол.</p><button class="source-jump" type="button" data-source-id="P3">Открыть запись P3 ↗</button></article>
-        <article class="timeline-item"><div class="timeline-date">II век н. э. · описания</div><h3>Pollux и Suetonius</h3><p>Pollux фиксирует отдельные термины и описание Polis; фрагмент Suetonius дошёл через Eustathius.</p><button class="source-jump" type="button" data-source-id="P1">Pollux · P1 ↗</button> · <button class="source-jump" type="button" data-source-id="P4">Suetonius · P4 ↗</button></article>
-        <article class="timeline-item"><div class="timeline-date">V–XII века · передача</div><h3>Лексиконы и комментарии</h3><p>Hesychius, Photius и Eustathius передают глоссы и фрагменты; поздний комментарий не равен современному играм руководству.</p><button class="source-jump" type="button" data-source-id="P5">Реестр P5–P7 ↗</button></article>
-        <article class="timeline-item"><div class="timeline-date">1940–2022 · историография</div><h3>Разные реконструкции</h3><p>Austin, Kidd, Ignatiadou, Nelson и другие обсуждают классификацию и идентификацию. Цифровая модель — современный эксперимент.</p><button class="source-jump" type="button" data-source-id="S1">Гипотеза Nelson · S1 ↗</button> · <button class="source-jump" type="button" data-source-id="S2">Kidd · S2 ↗</button></article>
+        <article class="timeline-item"><div class="timeline-date">IV век до н. э. · фрагмент</div><h3>Philemon fr. 175</h3><p>Фрагмент известен через более позднюю передачу. Реестр ставит вопрос: называет ли он игру или использует общий глагол.</p><span class="source-citation">Philemon fr. 175 K.-A. · P3</span></article>
+        <article class="timeline-item"><div class="timeline-date">II век н. э. · описания</div><h3>Pollux и Suetonius</h3><p>Pollux фиксирует отдельные термины и описание Polis; фрагмент Suetonius дошёл через Eustathius.</p><span class="source-citation">Pollux IX.97–99 · P1</span> · <span class="source-citation">Suetonius fr. 1.16–17 · P4</span></article>
+        <article class="timeline-item"><div class="timeline-date">V–XII века · передача</div><h3>Лексиконы и комментарии</h3><p>Hesychius, Photius и Eustathius передают глоссы и фрагменты; поздний комментарий не равен современному играм руководству.</p><span class="source-citation">Hesychius δ 978 · P7; Photius δ 301 · P6; Eustathius · P5</span></article>
+        <article class="timeline-item"><div class="timeline-date">1940–2022 · историография</div><h3>Разные реконструкции</h3><p>Austin, Kidd, Ignatiadou, Nelson и другие обсуждают классификацию и идентификацию. Цифровая модель — современный эксперимент.</p><span class="source-citation">Nelson, 2020 · S1; Kidd, 2017 · S2</span></article>
       </div>
       <div class="history-close"><strong>Что неизвестно</strong><p>Нет непрерывной древней инструкции, которая связывала бы все эти названия и задавала поле, старт, движение и победу. Современная модель помогает проверить следствия выбранных правил, но не закрывает пробел в свидетельствах.</p></div>
     </div>
@@ -452,10 +417,10 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
       </header>
       <aside class="rules-note" aria-label="Статус игровых правил">
         <div><span class="status experimental">experimental <small>игровое решение проекта</small></span><h3>Условия выбраны для модели</h3><p>Поле, начальная расстановка, первый ход, дальность перемещения и условие окончания выбраны для завершённой партии экспоната. Победа и лимит — игровое соглашение проекта.</p></div>
-        <div><span class="status attested">attested <small>засвидетельствовано</small></span><p>Pollux IX.97–99 сообщает о сеточной игре Polis и захвате фишки окружением. <span class="status inferred">inferred <small>интерпретация</small></span> Перенос этого захвата в Polis-like модель — решение реконструкции, не доказанный факт о Cross-Lines. Свидетельства не устанавливают поле 8×8, старт, движение или правило победы. <button class="source-jump" type="button" data-source-id="P1">Pollux · P1 ↗</button></p></div>
+        <div><span class="status attested">attested <small>засвидетельствовано</small></span><p>Pollux IX.97–99 сообщает о сеточной игре Polis и захвате фишки окружением. <span class="status inferred">inferred <small>интерпретация</small></span> Перенос этого захвата в Polis-like модель — решение реконструкции, не доказанный факт о Cross-Lines. Свидетельства не устанавливают поле 8×8, старт, движение или правило победы. <span class="source-citation">Pollux, Onomasticon IX.97–99 · P1</span></p></div>
       </aside>
       <ol class="guide-list">
-        <li class="guide-step"><span class="guide-number">01</span><h3>Доска и фишки</h3><div><span class="status experimental">experimental <small>поле и старт</small></span><span class="status inferred">inferred <small>30 + 30 — вывод</small></span><p>Поле модели — 8×8. Белые и чёрные фишки ходят по клеткам; в обычном старте по 30 каждого цвета, центральные четыре клетки пусты. Число 30 на сторону — равное деление упомянутых шестидесяти фишек, а не засвидетельствованная стартовая раскладка. <button class="source-jump" type="button" data-source-id="P4">Suetonius · P4 ↗</button></p></div></li>
+        <li class="guide-step"><span class="guide-number">01</span><h3>Доска и фишки</h3><div><span class="status experimental">experimental <small>поле и старт</small></span><span class="status inferred">inferred <small>30 + 30 — вывод</small></span><p>Поле модели — 8×8. Белые и чёрные фишки ходят по клеткам; в обычном старте по 30 каждого цвета, центральные четыре клетки пусты. Число 30 на сторону — равное деление упомянутых шестидесяти фишек, а не засвидетельствованная стартовая раскладка. <span class="source-citation">Suetonius fr. 1.16–17 · P4</span></p></div></li>
         <li class="guide-step"><span class="guide-number">02</span><h3>Чья очередь</h3><div><span class="status experimental">experimental <small>игровое решение</small></span><p>Первыми ходят белые. Затем стороны чередуются: один ход белых, один ход чёрных. Сейчас чей ход, количество фишек и номер хода видны рядом с доской.</p></div></li>
         <li class="guide-step"><span class="guide-number">03</span><h3>Выбрать и сходить</h3><div><p>Нажмите свою фишку: легальные клетки подсветятся. Нажмите одну из них, чтобы передвинуть фишку. Клик по неподсвеченной клетке не совершает ход; интерфейс сообщит, что ход недопустим.</p></div></li>
         <li class="guide-step"><span class="guide-number">04</span><h3>Два режима движения</h3><div><span class="status experimental">experimental <small>игровое решение</small></span><p><b>Adjacent:</b> на одну свободную клетку вверх, вниз, влево или вправо. <b>Rook:</b> на любую свободную клетку по прямой в этих направлениях; через занятую клетку перепрыгнуть нельзя. Выбор меняет только дальность хода, не позицию и не очередь.</p>
@@ -497,21 +462,6 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
         <li class="guide-step"><span class="guide-number">08</span><h3>Новая партия и выход</h3><div><span class="status experimental">experimental <small>инструменты экспоната</small></span><p>«Новая партия» создаёт новую браузерную позицию по seed; кнопка «Учебный сценарий захвата» в игровых настройках запускает отдельную позицию. «Сбросить партию» возвращает текущую позицию к её началу. Кнопка «Выйти из партии» возвращает к вводному экрану экспоната.</p><p>Seed работает только в браузерной модели и не воспроизводит строки Python CSV. Случайный агент, если выбран, делает случайный легальный ход и не моделирует человеческую или древнюю стратегию.</p></div></li>
       </ol>
       <p class="guide-tail">Все современные условия отмечены как experimental. Сохранённая Python v2-модель использует другую задачу: фиксирует терминальные причины и цензурирование, но не назначает победителя.</p>
-    </div>
-  </section>
-
-  <section class="screen source-screen" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
-    <div class="inner">
-      <header class="screen-heading">
-        <div><div class="kicker">Источники · 23 записи</div><h2>Источники,<br>локусы и страницы</h2></div>
-        <p>В каждой записи: локус или страницы, краткое содержание, предел вывода, прямая ссылка и статус проверки.</p>
-      </header>
-      <div class="source-tools">
-        <input id="source-search" type="search" placeholder="Автор, название, локус…" aria-label="Поиск по каталогу источников">
-        <select id="source-kind" aria-label="Фильтр по типу источника"><option value="all">Все записи</option><option value="Primary">Античные свидетельства</option><option value="Scholarship">Научные работы</option></select>
-        <span id="source-count" class="inventory">Загрузка каталога…</span>
-      </div>
-      <div class="source-list" id="source-list" aria-live="polite"><p class="no-data">Загрузка локального реестра…</p></div>
     </div>
   </section>
 
@@ -631,55 +581,7 @@ h1 span{display:inline;margin-left:8px;color:var(--ink);font-style:italic}
       document.getElementById(`${mode}-captures`).textContent=fmt(result.mean_captures,3);
       document.querySelector(`[data-mode-details="${mode}"]`).textContent=`no_pieces ${fmt(result.reasons.no_pieces)} · no_legal_move ${fmt(result.reasons.no_legal_move)} · turn_cap ${fmt(result.reasons.turn_cap)}`;
     }
-    const list=document.getElementById('source-list');
-    const fragment=document.createDocumentFragment();
-    for(const source of data.sources){
-      const details=document.createElement('details');
-      details.className='source-item';
-      details.dataset.kind=source.Class;
-      details.dataset.search=`${source.ID} ${source['Author / ancient source']} ${source['Title / locus']} ${source['Relevant pages / passage']}`.toLowerCase();
-      details.id=`source-${source.ID}`;
-      const summary=document.createElement('summary');
-      const id=document.createElement('span');id.className='source-id';id.textContent=source.ID;
-      const title=document.createElement('span');title.className='source-title';title.textContent=`${source['Author / ancient source']} — ${source['Title / locus']}`;
-      const status=document.createElement('span');status.className='source-status';status.textContent=source.Status;
-      summary.append(id,title,status);
-      const body=document.createElement('div');body.className='source-body';
-      const note=data.exhibit_notes[source.ID];
-      if(note){
-        const reading=document.createElement('div');reading.className='source-reading';
-        for(const [label,value] of [['Что говорит запись',note.says],['Что из этого выводим',note.inference],['Чего это не подтверждает',note.limit]]){
-          const p=document.createElement('p');const strong=document.createElement('strong');strong.textContent=`${label}: `;
-          p.append(strong,document.createTextNode(value));reading.append(p);
-        }
-        body.append(reading);
-      }
-      for(const [label,value] of [['Издание',source['Publication details']],['Локус / страницы',source['Relevant pages / passage']],['Статус проверки / что проверить',source.Status]]){
-        if(!value)continue;const p=document.createElement('p');p.textContent=`${label}: ${value}`;body.append(p);
-      }
-      if(source['What to verify']){const p=document.createElement('p');p.textContent=`Примечание реестра: ${source['What to verify']}`;body.append(p)}
-      if(source.URL){const link=document.createElement('a');link.href=source.URL;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть первичную запись / публикацию ↗';body.append(link)}
-      details.append(summary,body);fragment.append(details);
-    }
-    list.replaceChildren(fragment);
-    const search=document.getElementById('source-search'),kind=document.getElementById('source-kind'),count=document.getElementById('source-count');
-    function filterSources(){
-      const query=search.value.trim().toLowerCase();let shown=0;
-      for(const item of list.querySelectorAll('.source-item')){
-        const visible=(kind.value==='all'||item.dataset.kind===kind.value)&&(!query||item.dataset.search.includes(query));
-        item.hidden=!visible;if(visible)shown++;
-      }
-      count.textContent=`${shown} / ${data.sources.length} записей`;
-    }
-    search.addEventListener('input',filterSources);kind.addEventListener('change',filterSources);filterSources();
-  }else{
-    document.getElementById('source-list').textContent='Локальный реестр не загружен. Пересоберите research/site_data.js.';
   }
-  document.querySelectorAll('[data-source-id]').forEach(button=>button.addEventListener('click',()=>{
-    activate('sources');
-    const source=document.getElementById(`source-${button.dataset.sourceId}`);
-    if(source){source.open=true;source.scrollIntoView({block:'center',behavior:'smooth'})}
-  }));
   activate('play');
 })();
 </script>
